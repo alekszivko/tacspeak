@@ -67,6 +67,10 @@ entry 4 is Resume instead of Hold (a toggle, as in the game without mods).
 | Open Door | 8 |
 | Back | Tab |
 
+On an open, unlocked, untrapped door, entry 2 is Move… ▸ instead of Open…,
+and entry 8 is Close Door instead of Open Door. All other entries and keys
+stayed the same. The Move… sub-menu was not photographed.
+
 ## Context Orders / Stack Up
 
 | Entry | Key |
@@ -188,5 +192,6 @@ Entries are switches; the value shown is the state at the time of the photo.
 - Context Orders / Scan
 - Deploy
 - Top level while looking at a person
-- Context Orders on a trapped, locked or open door
+- Context Orders on a trapped or locked door
+- Context Orders / Move (open door)
 - Stack Up / Right and / Auto; Breach / Shotgun, C2, Ram, Leader

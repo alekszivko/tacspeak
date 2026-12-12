@@ -32,9 +32,9 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_door_options` | color='current', hold='go', door_option='wedge', trapped='trapped' | NOT MAPPED |  |
 | `cmd_door_options` | color='current', hold='go', door_option='cover', trapped='not trapped' | mouse:middle 2 7 |  |
 | `cmd_door_options` | color='current', hold='go', door_option='cover', trapped='trapped' | NOT MAPPED |  |
-| `cmd_door_options` | color='current', hold='go', door_option='open', trapped='not trapped' | mouse:middle 2 8 |  |
+| `cmd_door_options` | color='current', hold='go', door_option='open', trapped='not trapped' | mouse:middle 2 8 | same keys as door_option='close' |
 | `cmd_door_options` | color='current', hold='go', door_option='open', trapped='trapped' | NOT MAPPED |  |
-| `cmd_door_options` | color='current', hold='go', door_option='close', trapped='not trapped' | NOT MAPPED |  |
+| `cmd_door_options` | color='current', hold='go', door_option='close', trapped='not trapped' | mouse:middle 2 8 | same keys as door_option='open' |
 | `cmd_door_options` | color='current', hold='go', door_option='close', trapped='trapped' | NOT MAPPED |  |
 | `cmd_door_options` | color='current', hold='go', door_option='pie', trapped='not trapped' | NOT MAPPED |  |
 | `cmd_door_options` | color='current', hold='go', door_option='pie', trapped='trapped' | NOT MAPPED |  |
@@ -182,6 +182,9 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_ground_options` | color='current', hold='go', ground_option='halt' | mouse:middle 4 | same keys as ground_option='resume' |
 | `cmd_ground_options` | color='current', hold='go', ground_option='resume' | mouse:middle 4 | same keys as ground_option='halt' |
 | `cmd_ground_options` | color='current', hold='go', ground_option='search' | mouse:middle 6 |  |
+| `cmd_ground_options` | color='current', hold='go', ground_option='temporary cover' | mouse:middle 3 3 |  |
+| `cmd_ground_options` | color='current', hold='go', ground_option='persistent cover' | mouse:middle 3 4 |  |
+| `cmd_ground_options` | color='current', hold='go', ground_option='release cover' | mouse:middle 3 1 |  |
 | `cmd_fallin` | color='current', hold='go', formation='single' | mouse:middle 1 2 |  |
 | `cmd_fallin` | color='current', hold='go', formation='double' | mouse:middle 1 3 |  |
 | `cmd_fallin` | color='current', hold='go', formation='diamond' | mouse:middle 1 4 |  |

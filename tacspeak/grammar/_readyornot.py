@@ -196,6 +196,12 @@ map_ground_options = {
     "(secure | search) [the] (area | room)": "search",
     "(search for | collect | secure) evidence": "search",
 }
+if MENU_LAYOUT == "swat_unleashed":
+    map_ground_options.update({
+        "temporary cover [([over] (here | there) | that (location | position))]": "temporary cover",
+        "persistent cover [([over] (here | there) | that (location | position))]": "persistent cover",
+        "release cover": "release cover",
+    })
 map_ground_fallin_formations = {
     "single file": "single",
     "double file": "double",
@@ -381,7 +387,7 @@ def cmd_door_options(color, hold, door_option, trapped):
     Press & release command keys for team to mirror under, wedge, cover, open, 
     # close the door (on execution)
     """
-    if MENU_LAYOUT == "swat_unleashed" and (door_option not in ("mirror", "wedge", "cover", "open")
+    if MENU_LAYOUT == "swat_unleashed" and (door_option not in ("mirror", "wedge", "cover", "open", "close")
                                             or trapped == "trapped"):
         return action_not_mapped(f"{door_option} {trapped} door")
     actions = cmd_select_team(color)
@@ -746,8 +752,9 @@ def cmd_ground_options(color, hold, ground_option):
     """
     # search: while the team is in cover, entry 6 is Release Cover instead of
     # Search Area, so the first "search" only releases cover
+    # cover: the Cover sub-menu has Temporary and Persistent, say which one
     if MENU_LAYOUT == "swat_unleashed" and ground_option == "cover":
-        return action_not_mapped(f"ground option {ground_option}")
+        return action_not_mapped("cover without temporary or persistent")
     actions = cmd_select_team(color)
     # start hold for command
     if hold == "hold":
@@ -764,6 +771,15 @@ def cmd_ground_options(color, hold, ground_option):
             actions += map_ingame_key_bindings["cmd_4"]
         case "search":
             actions += map_ingame_key_bindings["cmd_6"]
+        case "temporary cover":
+            actions += map_ingame_key_bindings["cmd_3"]
+            actions += map_ingame_key_bindings["cmd_3"]
+        case "persistent cover":
+            actions += map_ingame_key_bindings["cmd_3"]
+            actions += map_ingame_key_bindings["cmd_4"]
+        case "release cover":
+            actions += map_ingame_key_bindings["cmd_3"]
+            actions += map_ingame_key_bindings["cmd_1"]
     if MENU_LAYOUT == "swat_unleashed" and ground_option == "move":
         actions += map_ingame_key_bindings["cmd_1"] # movement / move to
     # end hold for command
