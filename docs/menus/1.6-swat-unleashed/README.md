@@ -33,6 +33,10 @@ At the top level Tab opens SWAT Modes. In every sub-menu Tab is Back.
 Looking at the floor, the top level has the same entries and keys. The
 only visible difference: Context Orders (2) has no sub-menu marker.
 
+The top level changes with the selected team's state. With gold team in
+cover (title bar "GOLD: COVER"), entry 6 is Release Cover instead of
+Search Area; all other entries and keys stayed the same.
+
 ## Movement
 
 | Entry | Key |
