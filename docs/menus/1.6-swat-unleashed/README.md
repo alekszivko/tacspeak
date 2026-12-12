@@ -71,6 +71,23 @@ On an open, unlocked, untrapped door, entry 2 is Move… ▸ instead of Open…,
 and entry 8 is Close Door instead of Open Door. All other entries and keys
 stayed the same. The Move… sub-menu was not photographed.
 
+## Context Orders with two doors in view
+
+Seen with red team, an open doorway in front and a second open door
+behind it. Context Orders first asks which door:
+
+| Entry | Key |
+|---|---|
+| Door… ▸ | 1 |
+| Other Door… ▸ | 2 |
+| Back | Tab |
+
+Door… (the doorway aimed at) and Other Door… both lead to the same list as
+Context Orders on an open door: Stack Up 1, Move… 2, Breach… 3, Scan… 4,
+Mirror Under Door 5, Wedge Door 6, Cover 7, Close Door 8. Tacspeak cannot
+see whether this chooser is shown; saying "this door" or "other door" adds
+key 1 or 2 after Context Orders.
+
 ## Context Orders / Stack Up
 
 | Entry | Key |
@@ -194,4 +211,5 @@ Entries are switches; the value shown is the state at the time of the photo.
 - Top level while looking at a person
 - Context Orders on a trapped or locked door
 - Context Orders / Move (open door)
+- Exactly when Context Orders shows the Door / Other Door chooser
 - Stack Up / Right and / Auto; Breach / Shotgun, C2, Ram, Leader

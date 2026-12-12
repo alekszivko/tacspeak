@@ -180,6 +180,14 @@ map_clear_styles = {
     "deliberate": "deliberate",
     "strong wall": "strong wall",
 }
+map_door_choices = {
+    # SWAT Unleashed only: with two doors in view, Context Orders asks for
+    # Door (the one aimed at) or Other Door before the usual entries
+    "(this | first) door": "this",
+    "(other | second) door": "other",
+}
+spec_door_choice = " [<door_choice>]" if MENU_LAYOUT == "swat_unleashed" else ""
+extras_door_choice = [Choice("door_choice", map_door_choices)] if MENU_LAYOUT == "swat_unleashed" else []
 map_door_scan = {
     # todo! in 1.0 some doors don't have all scan options available, update when Void updates
     "scan": "pie",
@@ -289,6 +297,20 @@ NULL_ACTION = Function(lambda: print("NULL_ACTION")
 def print_not_mapped(command):
     print(f"{command} is not mapped for MENU_LAYOUT={MENU_LAYOUT} yet, no keys sent")
 
+def door_choice_note(door_choice):
+    return f" ({door_choice} door)" if door_choice != "none" else ""
+
+def action_door_choice(door_choice):
+    """
+    Return the key for Context Orders' door chooser, SWAT Unleashed only
+    """
+    match door_choice:
+        case "this":
+            return map_ingame_key_bindings["cmd_1"]
+        case "other":
+            return map_ingame_key_bindings["cmd_2"]
+    return NULL_ACTION
+
 def action_not_mapped(command):
     """
     Return an action that sends no keys, for a command whose menu position is
@@ -382,7 +404,7 @@ class SelectColor(CompoundRule):
 
 # ------------------------------------------------------------------
 
-def cmd_door_options(color, hold, door_option, trapped):
+def cmd_door_options(color, hold, door_option, trapped, door_choice="none"):
     """
     Press & release command keys for team to mirror under, wedge, cover, open, 
     # close the door (on execution)
@@ -397,6 +419,7 @@ def cmd_door_options(color, hold, door_option, trapped):
     actions += map_ingame_key_bindings["cmd_menu"]
     if MENU_LAYOUT == "swat_unleashed":
         actions += map_ingame_key_bindings["cmd_2"] # context orders
+        actions += action_door_choice(door_choice)
     match door_option:
         case "slide":
             actions += map_ingame_key_bindings["cmd_4"]
@@ -440,18 +463,19 @@ class DoorOptions(CompoundRule):
     """
     Speech recognise team mirror under, wedge, cover, open, close the door
     """
-    spec = "<color> [team] <hold> <door_option> [(the | that)] <trapped> (door [way] | opening | room)"
+    spec = "<color> [team] <hold>" + spec_door_choice + " <door_option> [(the | that)] <trapped> (door [way] | opening | room)"
     extras = [
         Optional(Choice("color_choice", map_colors), "color", "current"),
         Optional(Choice("hold_choice", map_hold), "hold", "go"),
         Choice("door_option", map_door_options | map_door_scan),
         Optional(Choice("trapped_choice", map_door_trapped), "trapped", "not trapped"),
-    ]
+    ] + extras_door_choice
     defaults = {
         "color": "current",
         "hold": "go",
         "door_option": "open",
         "trapped": "not trapped",
+        "door_choice": "none",
     }
 
     def _process_recognition(self, node, extras):
@@ -459,81 +483,88 @@ class DoorOptions(CompoundRule):
         hold = extras["hold"]
         door_option = extras["door_option"]
         trapped = extras["trapped"]
-        print(f"{color} team {hold} {door_option} {trapped} the door")
-        cmd_door_options(color, hold, door_option, trapped).execute()
+        door_choice = extras["door_choice"]
+        print(f"{color} team {hold} {door_option} {trapped} the door" + door_choice_note(door_choice))
+        cmd_door_options(color, hold, door_option, trapped, door_choice).execute()
 
 class WedgeIt(CompoundRule):
     """
     Speech recognise team wedge it
     """
-    spec = "<color> [team] <hold> (wedge | block) it [(the | that)] <trapped> [door] [way]"
+    spec = "<color> [team] <hold>" + spec_door_choice + " (wedge | block) it [(the | that)] <trapped> [door] [way]"
     extras = [
         Optional(Choice("color_choice", map_colors), "color", "current"),
         Optional(Choice("hold_choice", map_hold), "hold", "go"),
         Optional(Choice("trapped_choice", map_door_trapped), "trapped", "not trapped"),
-    ]
+    ] + extras_door_choice
     defaults = {
         "color": "current",
         "hold": "go",
         "trapped": "not trapped",
+        "door_choice": "none",
     }
 
     def _process_recognition(self, node, extras):
         color = extras["color"]
         hold = extras["hold"]
         trapped = extras["trapped"]
-        print(f"{color} team {hold} wedge the {trapped} door")
-        cmd_door_options(color, hold, "wedge", trapped).execute()
+        door_choice = extras["door_choice"]
+        print(f"{color} team {hold} wedge the {trapped} door" + door_choice_note(door_choice))
+        cmd_door_options(color, hold, "wedge", trapped, door_choice).execute()
 
 class RemoveTheWedge(CompoundRule):
     """
     Speech recognise team remove the wedge
     """
-    spec = "<color> [team] <hold> remove [the] (wedge | block) [from] [(the | that)] <trapped> [door] [way]"
+    spec = "<color> [team] <hold>" + spec_door_choice + " remove [the] (wedge | block) [from] [(the | that)] <trapped> [door] [way]"
     extras = [
         Optional(Choice("color_choice", map_colors), "color", "current"),
         Optional(Choice("hold_choice", map_hold), "hold", "go"),
         Optional(Choice("trapped_choice", map_door_trapped), "trapped", "not trapped"),
-    ]
+    ] + extras_door_choice
     defaults = {
         "color": "current",
         "hold": "go",
         "trapped": "not trapped",
+        "door_choice": "none",
     }
 
     def _process_recognition(self, node, extras):
         color = extras["color"]
         hold = extras["hold"]
         trapped = extras["trapped"]
-        print(f"{color} team {hold} remove the wedge from the {trapped} door")
-        cmd_door_options(color, hold, "wedge", trapped).execute()
+        door_choice = extras["door_choice"]
+        print(f"{color} team {hold} remove the wedge from the {trapped} door" + door_choice_note(door_choice))
+        cmd_door_options(color, hold, "wedge", trapped, door_choice).execute()
 
 class UseTheWand(CompoundRule):
     """
     Speech recognise team use the wand
     """
-    spec = "<color> [team] <hold> use the (mirror | wand) [on] [(the | that)] <trapped> [(door [way] | opening | room)]"
+    spec = "<color> [team] <hold>" + spec_door_choice + " use the (mirror | wand) [on] [(the | that)] <trapped> [(door [way] | opening | room)]"
     extras = [
         Optional(Choice("color_choice", map_colors), "color", "current"),
         Optional(Choice("hold_choice", map_hold), "hold", "go"),
         Optional(Choice("trapped_choice", map_door_trapped), "trapped", "not trapped"),
-    ]
+    ] + extras_door_choice
     defaults = {
         "color": "current",
         "hold": "go",
         "trapped": "not trapped",
+        "door_choice": "none",
     }
 
     def _process_recognition(self, node, extras):
         color = extras["color"]
         hold = extras["hold"]
         trapped = extras["trapped"]
-        print(f"{color} team {hold} use the wand on the {trapped} door")
-        cmd_door_options(color, hold, "mirror", trapped).execute()
+        door_choice = extras["door_choice"]
+        print(f"{color} team {hold} use the wand on the {trapped} door" + door_choice_note(door_choice))
+        cmd_door_options(color, hold, "mirror", trapped, door_choice).execute()
 
 # ------------------------------------------------------------------
 
-def cmd_stack_up(color, hold, side, stance="aggressive"):
+def cmd_stack_up(color, hold, side, stance="aggressive", door_choice="none"):
     """
     Press & release command keys for team to stack up (on execution)
     """
@@ -544,6 +575,7 @@ def cmd_stack_up(color, hold, side, stance="aggressive"):
     actions += map_ingame_key_bindings["cmd_menu"]
     if MENU_LAYOUT == "swat_unleashed":
         actions += map_ingame_key_bindings["cmd_2"] # context orders
+        actions += action_door_choice(door_choice)
     actions += map_ingame_key_bindings["cmd_1"]
     # todo! in 1.0 some doors don't have all stack options available, update if/when Void update
     match side: 
@@ -570,7 +602,7 @@ class StackUp(CompoundRule):
     """
     Speech recognise team stack up on door
     """
-    spec_start = "<color> [team] <hold>"
+    spec_start = "<color> [team] <hold>" + spec_door_choice
     spec_1 = "stack <side>"
     spec_2 = "stack [up] [<side>]"
     spec_3 = "<side> stack"
@@ -581,11 +613,12 @@ class StackUp(CompoundRule):
         Optional(Choice("color_choice", map_colors), "color", "current"),
         Optional(Choice("hold_choice", map_hold), "hold", "go"),
         Choice("side", map_door_stack_sides),
-    ] + ([Choice("stance", map_stack_stances)] if MENU_LAYOUT == "swat_unleashed" else [])
+    ] + ([Choice("stance", map_stack_stances)] if MENU_LAYOUT == "swat_unleashed" else []) + extras_door_choice
     defaults = {
         "color": "current",
         "hold": "go",
         "stance": "aggressive",
+        "door_choice": "none",
         # todo! in 1.0 some doors don't have all stack options available, change to "auto" if/when Void update
         # keeping as "split" for now because it's cmd_1 and don't want to swap off primary weapon if stack options 
         # aren't available
@@ -597,12 +630,13 @@ class StackUp(CompoundRule):
         hold = extras["hold"]
         side = extras["side"]
         stance = extras["stance"]
-        print(f"{color} team {hold} stack up {side} {stance}")
-        cmd_stack_up(color, hold, side, stance).execute()
+        door_choice = extras["door_choice"]
+        print(f"{color} team {hold} stack up {side} {stance}" + door_choice_note(door_choice))
+        cmd_stack_up(color, hold, side, stance, door_choice).execute()
 
 # ------------------------------------------------------------------
 
-def cmd_breach_and_clear(color, hold, tool, grenade, style="dynamic"):
+def cmd_breach_and_clear(color, hold, tool, grenade, style="dynamic", door_choice="none"):
     """
     Press & release command keys for team to breach & clear (on execution)
     """
@@ -613,6 +647,7 @@ def cmd_breach_and_clear(color, hold, tool, grenade, style="dynamic"):
     actions += map_ingame_key_bindings["cmd_menu"]
     if MENU_LAYOUT == "swat_unleashed":
         actions += map_ingame_key_bindings["cmd_2"] # context orders
+        actions += action_door_choice(door_choice)
     if tool == "open":
         actions += map_ingame_key_bindings["cmd_2"]
     else:
@@ -673,7 +708,7 @@ class BreachAndClear(CompoundRule):
     # "gold breach and clear use the fourty mil"
     # "blue move in and clear it"
 
-    spec_start = "<color> [team] <hold>" + (" [<style>]" if MENU_LAYOUT == "swat_unleashed" else "")
+    spec_start = "<color> [team] <hold>" + spec_door_choice + (" [<style>]" if MENU_LAYOUT == "swat_unleashed" else "")
     spec_tool = "[<tool>] [the door]"
     spec_grenade = "[(throw | deploy | use)] <grenade> [grenade]"
     spec_clear = "([then] breach and clear | (then | and) clear | [(then | and)] clear it | [then] move in and clear [it])"
@@ -684,13 +719,14 @@ class BreachAndClear(CompoundRule):
         Optional(Choice("hold_choice", map_hold), "hold", "go"),
         Choice("tool", map_door_breach_tools),
         Optional(Choice("grenade_choice", map_door_grenades), "grenade", "none"),
-    ] + ([Choice("style", map_clear_styles)] if MENU_LAYOUT == "swat_unleashed" else [])
+    ] + ([Choice("style", map_clear_styles)] if MENU_LAYOUT == "swat_unleashed" else []) + extras_door_choice
     defaults = {
         "color": "current",
         "hold": "go",
         "tool": "open",
         "grenade": "none",
         "style": "dynamic",
+        "door_choice": "none",
     }
 
     def _process_recognition(self, node, extras):
@@ -699,8 +735,9 @@ class BreachAndClear(CompoundRule):
         tool = extras["tool"]
         grenade = extras["grenade"]
         style = extras["style"]
-        print(f"{color} team {hold} {style} {tool} the door {grenade} breach and clear")
-        cmd_breach_and_clear(color, hold, tool, grenade, style).execute()
+        door_choice = extras["door_choice"]
+        print(f"{color} team {hold} {style} {tool} the door {grenade} breach and clear" + door_choice_note(door_choice))
+        cmd_breach_and_clear(color, hold, tool, grenade, style, door_choice).execute()
 
 # ------------------------------------------------------------------
 

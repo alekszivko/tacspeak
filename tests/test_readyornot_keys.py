@@ -125,6 +125,11 @@ def build_cases(m):
         for grenade in grenades:
             for style in styles:
                 add("cmd_breach_and_clear", **base, tool=tool, grenade=grenade, **style)
+    if is_swat(m):
+        for choice in unique(m.map_door_choices.values()):
+            add("cmd_door_options", **base, door_option="close", trapped="not trapped", door_choice=choice)
+            add("cmd_stack_up", **base, side="left", door_choice=choice)
+            add("cmd_breach_and_clear", **base, tool="kick", grenade="flashbang", door_choice=choice)
     add("cmd_pick_lock", **base)
     for option in unique(m.map_ground_options.values()):
         add("cmd_ground_options", **base, ground_option=option)
@@ -353,3 +358,5 @@ def test_every_spec_extra_has_a_default_or_is_required(readyornot):
         rule_class = getattr(readyornot, name)
         for key in ("stance",) if name == "StackUp" else ("style",):
             assert key in rule_class.defaults, (name, key)
+    for name in ("DoorOptions", "WedgeIt", "RemoveTheWedge", "UseTheWand", "StackUp", "BreachAndClear"):
+        assert "door_choice" in getattr(readyornot, name).defaults, name

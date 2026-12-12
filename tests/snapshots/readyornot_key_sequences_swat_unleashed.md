@@ -176,6 +176,12 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='leader', style='dynamic' | mouse:middle 2 3 5 7 1 | grenade and style steps assumed (photographed for kick only) |
 | `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='leader', style='deliberate' | mouse:middle 2 3 5 7 2 | grenade and style steps assumed (photographed for kick only) |
 | `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='leader', style='strong wall' | mouse:middle 2 3 5 7 3 | grenade and style steps assumed (photographed for kick only) |
+| `cmd_door_options` | color='current', hold='go', door_option='close', trapped='not trapped', door_choice='this' | mouse:middle 2 1 8 |  |
+| `cmd_stack_up` | color='current', hold='go', side='left', door_choice='this' | mouse:middle 2 1 1 2 1 |  |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='flashbang', door_choice='this' | mouse:middle 2 1 3 1 2 1 |  |
+| `cmd_door_options` | color='current', hold='go', door_option='close', trapped='not trapped', door_choice='other' | mouse:middle 2 2 8 |  |
+| `cmd_stack_up` | color='current', hold='go', side='left', door_choice='other' | mouse:middle 2 2 1 2 1 |  |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='flashbang', door_choice='other' | mouse:middle 2 2 3 1 2 1 |  |
 | `cmd_pick_lock` | color='current', hold='go' | NOT MAPPED |  |
 | `cmd_ground_options` | color='current', hold='go', ground_option='move' | mouse:middle 1 1 |  |
 | `cmd_ground_options` | color='current', hold='go', ground_option='cover' | NOT MAPPED |  |
