@@ -177,15 +177,15 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='leader', style='deliberate' | mouse:middle 2 3 5 7 2 | grenade and style steps assumed (photographed for kick only) |
 | `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='leader', style='strong wall' | mouse:middle 2 3 5 7 3 | grenade and style steps assumed (photographed for kick only) |
 | `cmd_pick_lock` | color='current', hold='go' | NOT MAPPED |  |
-| `cmd_ground_options` | color='current', hold='go', ground_option='move' | NOT MAPPED |  |
+| `cmd_ground_options` | color='current', hold='go', ground_option='move' | mouse:middle 1 1 |  |
 | `cmd_ground_options` | color='current', hold='go', ground_option='cover' | NOT MAPPED |  |
-| `cmd_ground_options` | color='current', hold='go', ground_option='halt' | NOT MAPPED |  |
+| `cmd_ground_options` | color='current', hold='go', ground_option='halt' | mouse:middle 4 |  |
 | `cmd_ground_options` | color='current', hold='go', ground_option='resume' | NOT MAPPED |  |
-| `cmd_ground_options` | color='current', hold='go', ground_option='search' | NOT MAPPED |  |
-| `cmd_fallin` | color='current', hold='go', formation='single' | NOT MAPPED |  |
-| `cmd_fallin` | color='current', hold='go', formation='double' | NOT MAPPED |  |
-| `cmd_fallin` | color='current', hold='go', formation='diamond' | NOT MAPPED |  |
-| `cmd_fallin` | color='current', hold='go', formation='wedge' | NOT MAPPED |  |
+| `cmd_ground_options` | color='current', hold='go', ground_option='search' | mouse:middle 6 |  |
+| `cmd_fallin` | color='current', hold='go', formation='single' | mouse:middle 1 2 |  |
+| `cmd_fallin` | color='current', hold='go', formation='double' | mouse:middle 1 3 |  |
+| `cmd_fallin` | color='current', hold='go', formation='diamond' | mouse:middle 1 4 |  |
+| `cmd_fallin` | color='current', hold='go', formation='wedge' | mouse:middle 1 5 |  |
 | `cmd_use_deployable` | color='current', hold='go', deployable='flashbang' | NOT MAPPED |  |
 | `cmd_use_deployable` | color='current', hold='go', deployable='stinger' | NOT MAPPED |  |
 | `cmd_use_deployable` | color='current', hold='go', deployable='gas' | NOT MAPPED |  |

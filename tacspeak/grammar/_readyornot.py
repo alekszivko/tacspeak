@@ -744,8 +744,8 @@ def cmd_ground_options(color, hold, ground_option):
     Press & release command keys for the team to move, cover, halt (hold), search area
     - assumes player is not looking at person or door
     """
-    if MENU_LAYOUT == "swat_unleashed":
-        return action_not_mapped("ground options")
+    if MENU_LAYOUT == "swat_unleashed" and ground_option in ("cover", "resume"):
+        return action_not_mapped(f"ground option {ground_option}")
     actions = cmd_select_team(color)
     # start hold for command
     if hold == "hold":
@@ -762,6 +762,8 @@ def cmd_ground_options(color, hold, ground_option):
             actions += map_ingame_key_bindings["cmd_4"]
         case "search":
             actions += map_ingame_key_bindings["cmd_6"]
+    if MENU_LAYOUT == "swat_unleashed" and ground_option == "move":
+        actions += map_ingame_key_bindings["cmd_1"] # movement / move to
     # end hold for command
     if hold == "hold":
         actions += action_hold("up")
@@ -798,7 +800,7 @@ def cmd_fallin(color, hold, formation):
     - assumes player is not looking at person or door
     """
     if MENU_LAYOUT == "swat_unleashed":
-        return action_not_mapped("fall in")
+        return swat_unleashed_fallin(color, hold, formation)
     actions = cmd_select_team(color)
     # start hold for command
     if hold == "hold":
@@ -814,6 +816,30 @@ def cmd_fallin(color, hold, formation):
             actions += map_ingame_key_bindings["cmd_3"]
         case "wedge":
             actions += map_ingame_key_bindings["cmd_4"]
+    # end hold for command
+    if hold == "hold":
+        actions += action_hold("up")
+    return actions
+
+def swat_unleashed_fallin(color, hold, formation):
+    """
+    cmd_fallin for MENU_LAYOUT="swat_unleashed": Movement (1), then the formation
+    """
+    actions = cmd_select_team(color)
+    # start hold for command
+    if hold == "hold":
+        actions += action_hold("down")
+    actions += map_ingame_key_bindings["cmd_menu"]
+    actions += map_ingame_key_bindings["cmd_1"]
+    match formation:
+        case "single":
+            actions += map_ingame_key_bindings["cmd_2"]
+        case "double":
+            actions += map_ingame_key_bindings["cmd_3"]
+        case "diamond":
+            actions += map_ingame_key_bindings["cmd_4"]
+        case "wedge":
+            actions += map_ingame_key_bindings["cmd_5"]
     # end hold for command
     if hold == "hold":
         actions += action_hold("up")

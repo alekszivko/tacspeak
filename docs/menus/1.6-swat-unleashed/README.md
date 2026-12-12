@@ -6,9 +6,10 @@ menu as shown on screen: the title bar path, then each entry and its key.
 - Game version: 1.6 (exact build not recorded yet)
 - Mod: SWAT Unleashed - Advanced SWAT AI and Command Overhaul
   (Nexus Mods, readyornot mod 8753), version not recorded yet
-- All photos below were taken while looking at a closed, unlocked,
-  untrapped door. Menus seen while looking at the floor or at a person
-  have not been recorded yet.
+- Unless a section says otherwise, photos were taken while looking at a
+  closed, unlocked, untrapped door. The top level, Movement, Cover, More
+  Options and SWAT Modes were also photographed while looking at the floor
+  (outdoors, on grass) and were identical, except as noted.
 
 In every menu below, `Left Shift` is shown as "Queue Command".
 
@@ -28,6 +29,9 @@ In every menu below, `Left Shift` is shown as "Queue Command".
 | SWAT Modes ▸ | Tab |
 
 At the top level Tab opens SWAT Modes. In every sub-menu Tab is Back.
+
+Looking at the floor, the top level has the same entries and keys. The
+only visible difference: Context Orders (2) has no sub-menu marker.
 
 ## Movement
 
@@ -176,6 +180,7 @@ Entries are switches; the value shown is the state at the time of the photo.
 
 - Context Orders / Scan
 - Deploy
-- Top level while looking at the floor, and while looking at a person
+- Whether Hold (4) turns into Resume after a halt
+- Top level while looking at a person
 - Context Orders on a trapped, locked or open door
 - Stack Up / Right and / Auto; Breach / Shotgun, C2, Ram, Leader
