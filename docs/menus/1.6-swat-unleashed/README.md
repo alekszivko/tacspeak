@@ -35,7 +35,9 @@ only visible difference: Context Orders (2) has no sub-menu marker.
 
 The top level changes with the selected team's state. With gold team in
 cover (title bar "GOLD: COVER"), entry 6 is Release Cover instead of
-Search Area; all other entries and keys stayed the same. After a halt,
+Search Area; all other entries and keys stayed the same. Tacspeak maps
+"search" to 6 anyway: while the team is in cover, saying it once releases
+cover, and saying it again should search (not checked in game yet). After a halt,
 entry 4 is Resume instead of Hold (a toggle, as in the game without mods).
 
 ## Movement

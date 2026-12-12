@@ -744,8 +744,9 @@ def cmd_ground_options(color, hold, ground_option):
     Press & release command keys for the team to move, cover, halt (hold), search area
     - assumes player is not looking at person or door
     """
-    # search: entry 6 is Release Cover instead of Search Area while the team is in cover
-    if MENU_LAYOUT == "swat_unleashed" and ground_option in ("cover", "search"):
+    # search: while the team is in cover, entry 6 is Release Cover instead of
+    # Search Area, so the first "search" only releases cover
+    if MENU_LAYOUT == "swat_unleashed" and ground_option == "cover":
         return action_not_mapped(f"ground option {ground_option}")
     actions = cmd_select_team(color)
     # start hold for command

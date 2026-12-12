@@ -181,7 +181,7 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_ground_options` | color='current', hold='go', ground_option='cover' | NOT MAPPED |  |
 | `cmd_ground_options` | color='current', hold='go', ground_option='halt' | mouse:middle 4 | same keys as ground_option='resume' |
 | `cmd_ground_options` | color='current', hold='go', ground_option='resume' | mouse:middle 4 | same keys as ground_option='halt' |
-| `cmd_ground_options` | color='current', hold='go', ground_option='search' | NOT MAPPED |  |
+| `cmd_ground_options` | color='current', hold='go', ground_option='search' | mouse:middle 6 |  |
 | `cmd_fallin` | color='current', hold='go', formation='single' | mouse:middle 1 2 |  |
 | `cmd_fallin` | color='current', hold='go', formation='double' | mouse:middle 1 3 |  |
 | `cmd_fallin` | color='current', hold='go', formation='diamond' | mouse:middle 1 4 |  |
