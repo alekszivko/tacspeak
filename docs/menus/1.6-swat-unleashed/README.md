@@ -35,7 +35,8 @@ only visible difference: Context Orders (2) has no sub-menu marker.
 
 The top level changes with the selected team's state. With gold team in
 cover (title bar "GOLD: COVER"), entry 6 is Release Cover instead of
-Search Area; all other entries and keys stayed the same.
+Search Area; all other entries and keys stayed the same. After a halt,
+entry 4 is Resume instead of Hold (a toggle, as in the game without mods).
 
 ## Movement
 
@@ -184,7 +185,6 @@ Entries are switches; the value shown is the state at the time of the photo.
 
 - Context Orders / Scan
 - Deploy
-- Whether Hold (4) turns into Resume after a halt
 - Top level while looking at a person
 - Context Orders on a trapped, locked or open door
 - Stack Up / Right and / Auto; Breach / Shotgun, C2, Ram, Leader

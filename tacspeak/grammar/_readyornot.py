@@ -745,7 +745,7 @@ def cmd_ground_options(color, hold, ground_option):
     - assumes player is not looking at person or door
     """
     # search: entry 6 is Release Cover instead of Search Area while the team is in cover
-    if MENU_LAYOUT == "swat_unleashed" and ground_option in ("cover", "resume", "search"):
+    if MENU_LAYOUT == "swat_unleashed" and ground_option in ("cover", "search"):
         return action_not_mapped(f"ground option {ground_option}")
     actions = cmd_select_team(color)
     # start hold for command
