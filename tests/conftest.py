@@ -170,9 +170,8 @@ def _make_stub_modules():
     }
 
 
-@pytest.fixture(scope="session")
-def readyornot():
-    """The Ready or Not grammar module, loaded against stand-in packages."""
+def load_readyornot():
+    """A fresh copy of the Ready or Not grammar module, loaded against stand-in packages."""
     stubs = _make_stub_modules()
     saved = {name: sys.modules.get(name) for name in stubs}
     sys.modules.update(stubs)
@@ -191,6 +190,12 @@ def readyornot():
             else:
                 sys.modules[name] = original
     return module
+
+
+@pytest.fixture(scope="session")
+def readyornot():
+    """The Ready or Not grammar module, shared by tests that only read it."""
+    return load_readyornot()
 
 
 def flatten(action):
