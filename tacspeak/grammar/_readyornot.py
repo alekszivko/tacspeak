@@ -1138,6 +1138,7 @@ grammar.add_rule(NpcTeamDeploy())
 if USE_NOISE_SINK:
     grammar_priority.add_rule(NoiseSink())
 
+freeze_recob = None
 # freeze_recob = FreezeRecob()
 
 # ---------------------------------------------------------------------------
@@ -1269,5 +1270,6 @@ def unload():
     if grammar_priority:
         grammar_priority.unload()
     grammar_priority = None
-    freeze_recob.unregister()
+    if freeze_recob:
+        freeze_recob.unregister()
     freeze_recob = None
