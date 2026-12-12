@@ -1,0 +1,277 @@
+#
+# This file is part of Tacspeak.
+# Licensed under the AGPL-3.0; see LICENSE.txt file.
+#
+
+"""
+Snapshot tests: which keys each cmd_* function in the Ready or Not grammar
+sends.
+
+The table in tests/snapshots/readyornot_key_sequences.md is the recorded
+behaviour. If a test fails because the table changed, check the diff. When
+the change is intended (e.g. menu positions updated for a new game
+version), regenerate it with:
+
+    TACSPEAK_UPDATE_SNAPSHOTS=1 python -m pytest tests/
+
+and commit the new table together with the grammar change.
+
+These tests check the key sequences the functions build. They do not check
+that those keys hit the intended entries in the in-game command menu.
+"""
+
+import difflib
+import inspect
+import os
+
+import pytest
+
+from conftest import FakeFunction, FakeKey, FakeMouse, flatten
+
+SNAPSHOT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "snapshots", "readyornot_key_sequences.md")
+UPDATE_SNAPSHOTS = os.environ.get("TACSPEAK_UPDATE_SNAPSHOTS") == "1"
+
+# cmd_* functions whose rules are not added to the grammar (commented out in
+# the module), so no spoken command reaches them today.
+NOT_ACTIVE = {
+    "cmd_select_team_member": "rule not added to grammar",
+    "cmd_team_member_options": "rule not added to grammar",
+    "cmd_yell": "rule not added to grammar",
+}
+
+# ---------------------------------------------------------------------------
+# Helpers
+
+
+def key_tokens(module, action):
+    """
+    The keys ``action`` sends, as short tokens.
+
+    A press-and-release spec built from map_ingame_key_bindings
+    (``"<k>:down/<min_delay>, <k>:up"``) becomes ``<k>``, with ``mouse:``
+    in front for mouse buttons. Any other spec is kept as written, e.g.
+    ``shift:down``. NULL_ACTION sends no key and is left out.
+    """
+    tokens = []
+    for leaf in flatten(action):
+        if isinstance(leaf, (FakeKey, FakeMouse)):
+            spec = leaf.spec
+            prefix = "mouse:" if isinstance(leaf, FakeMouse) else ""
+            name = spec.split(":", 1)[0]
+            if spec == f"{name}:down/{module.min_delay}, {name}:up":
+                tokens.append(prefix + name)
+            else:
+                tokens.append(prefix + spec)
+        elif leaf is module.NULL_ACTION:
+            continue
+        else:
+            raise AssertionError(f"unexpected action in sequence: {leaf!r}")
+    return tokens
+
+
+def unique(values):
+    """Values in first-seen order, without duplicates."""
+    return list(dict.fromkeys(values))
+
+
+def build_cases(m):
+    """
+    (function name, kwargs) for every cmd_* function, with every value the
+    module's maps can pass to it. Team colour and hold are fixed to their
+    defaults here; they are covered by separate tests below.
+    """
+    colors = unique(m.map_colors.values())
+    trapped = [m.DoorOptions.defaults["trapped"]] + unique(m.map_door_trapped.values())
+    grenades = [m.BreachAndClear.defaults["grenade"]] + unique(m.map_door_grenades.values())
+    team_member_additional = {
+        "move": unique(m.map_team_member_move.values()),
+        "focus": unique(m.map_team_member_focus.values()),
+        "swap": unique(m.map_team_members.values()),
+    }
+    base = {"color": "current", "hold": "go"}
+
+    cases = []
+
+    def add(name, **kwargs):
+        cases.append((name, kwargs))
+
+    for color in ["current"] + colors:
+        add("cmd_select_team", color=color)
+    for value in unique(m.map_execute_or_cancels.values()):
+        add("cmd_execute_or_cancel_held_order", color="current", execute_or_cancel=value)
+    for option in unique((m.map_door_options | m.map_door_scan).values()):
+        for t in trapped:
+            add("cmd_door_options", **base, door_option=option, trapped=t)
+    for side in unique(m.map_door_stack_sides.values()):
+        add("cmd_stack_up", **base, side=side)
+    for tool in unique(m.map_door_breach_tools.values()):
+        for grenade in grenades:
+            add("cmd_breach_and_clear", **base, tool=tool, grenade=grenade)
+    add("cmd_pick_lock", **base)
+    for option in unique(m.map_ground_options.values()):
+        add("cmd_ground_options", **base, ground_option=option)
+    for formation in unique(m.map_ground_fallin_formations.values()):
+        add("cmd_fallin", **base, formation=formation)
+    for deployable in unique(m.map_ground_deployables.values()):
+        add("cmd_use_deployable", **base, deployable=deployable)
+    for interaction in unique(m.map_npc_player_interacts.values()):
+        add("cmd_npc_player_interact", interaction=interaction)
+    add("cmd_npc_team_restrain", color="current")
+    for deployable in unique(m.map_npc_team_deployables.values()):
+        add("cmd_npc_team_deploy", color="current", deployable=deployable)
+    for member in unique(m.map_team_members.values()):
+        add("cmd_select_team_member", team_member=member)
+    for option in unique(m.map_team_member_options.values()):
+        # "" is what the rule passes when nothing follows the option.
+        for additional in [""] + team_member_additional.get(option, []):
+            add("cmd_team_member_options", team_member="alpha",
+                option=option, additional_option=additional)
+    add("cmd_yell")
+    return cases
+
+
+def run_case(m, name, kwargs):
+    return key_tokens(m, getattr(m, name)(**kwargs))
+
+
+def format_args(kwargs):
+    return ", ".join(f"{k}={v!r}" for k, v in kwargs.items())
+
+
+def render_table(m):
+    rows = [(name, kwargs, run_case(m, name, kwargs)) for name, kwargs in build_cases(m)]
+
+    # Point out cases inside one function that send the same keys, so they
+    # get a look during the manual in-game check.
+    # Only the arguments that differ are shown.
+    same = {}
+    for name, kwargs, keys in rows:
+        same.setdefault((name, tuple(keys)), []).append(kwargs)
+
+    lines = [
+        "# Ready or Not: command function → key sequence",
+        "",
+        "Generated by `tests/test_readyornot_keys.py` from",
+        "`tacspeak/grammar/_readyornot.py`. Do not edit by hand; regenerate with",
+        "`TACSPEAK_UPDATE_SNAPSHOTS=1 python -m pytest tests/`.",
+        "",
+        "Keys are listed in the order they are sent. `mouse:middle` opens the",
+        "command menu; a bare key is pressed and released with `min_delay`",
+        f"({m.min_delay}) between down and up. `color='current'` sends no team key",
+        "and `hold='go'` sends no hold key; both are covered by separate tests.",
+        "",
+        "This records what the code sends. It does not show whether those keys",
+        "reach the intended menu entries in the game.",
+        "",
+        "| function | arguments | keys | note |",
+        "|---|---|---|---|",
+    ]
+    for name, kwargs, keys in rows:
+        notes = []
+        if name in NOT_ACTIVE:
+            notes.append(NOT_ACTIVE[name])
+        others = [{k: v for k, v in other.items() if kwargs[k] != v}
+                  for other in same[(name, tuple(keys))] if other != kwargs]
+        if others:
+            notes.append("same keys as " + "; ".join(format_args(o) for o in others))
+        keys_text = " ".join(keys) if keys else "(no keys)"
+        lines.append(f"| `{name}` | {format_args(kwargs)} | {keys_text} | {' / '.join(notes)} |")
+    lines.append("")
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# Tests
+
+
+def test_every_cmd_function_has_cases(readyornot):
+    cmd_functions = {name for name, obj in vars(readyornot).items()
+                     if name.startswith("cmd_") and inspect.isfunction(obj)}
+    covered = {name for name, _ in build_cases(readyornot)}
+    assert cmd_functions == covered
+
+
+def test_key_sequences_match_snapshot(readyornot):
+    actual = render_table(readyornot)
+    if UPDATE_SNAPSHOTS:
+        os.makedirs(os.path.dirname(SNAPSHOT_PATH), exist_ok=True)
+        with open(SNAPSHOT_PATH, "w", encoding="utf-8", newline="\n") as f:
+            f.write(actual)
+    if not os.path.exists(SNAPSHOT_PATH):
+        pytest.fail(f"snapshot missing: {SNAPSHOT_PATH}; "
+                    "run with TACSPEAK_UPDATE_SNAPSHOTS=1 to create it")
+    with open(SNAPSHOT_PATH, encoding="utf-8") as f:
+        expected = f.read()
+    if actual != expected:
+        diff = "".join(difflib.unified_diff(
+            expected.splitlines(keepends=True), actual.splitlines(keepends=True),
+            "snapshot", "current"))
+        pytest.fail("key sequences changed; if intended, regenerate the snapshot "
+                    "with TACSPEAK_UPDATE_SNAPSHOTS=1\n" + diff)
+
+
+def test_results_do_not_depend_on_call_order(readyornot):
+    """The cmd_* functions build on shared action objects; calling them must not change those."""
+    cases = build_cases(readyornot)
+    first = [run_case(readyornot, name, kwargs) for name, kwargs in cases]
+    second = [run_case(readyornot, name, kwargs) for name, kwargs in reversed(cases)]
+    assert first == list(reversed(second))
+    for key, action in readyornot.map_ingame_key_bindings.items():
+        assert len(flatten(action)) == 1, key
+    assert len(flatten(readyornot.NULL_ACTION)) == 1
+
+
+def _cases_with_param(m, param):
+    return [(name, kwargs) for name, kwargs in build_cases(m)
+            if param in inspect.signature(getattr(m, name)).parameters]
+
+
+@pytest.mark.parametrize("param", ["color", "hold"])
+def test_param_is_used(readyornot, param):
+    assert _cases_with_param(readyornot, param)
+
+
+def test_team_color_only_adds_team_key_first(readyornot):
+    m = readyornot
+    for name, kwargs in _cases_with_param(m, "color"):
+        if kwargs["color"] != "current":
+            continue
+        base = run_case(m, name, kwargs)
+        for color in unique(m.map_colors.values()):
+            team_key = key_tokens(m, m.map_ingame_key_bindings[color])
+            colored = run_case(m, name, {**kwargs, "color": color})
+            assert colored == team_key + base, (name, kwargs, color)
+
+
+def test_hold_wraps_menu_keys_in_hold_key(readyornot):
+    m = readyornot
+    hold_key = m.ingame_key_bindings["cmd_hold"]
+    for name, kwargs in _cases_with_param(m, "hold"):
+        base = run_case(m, name, kwargs)
+        for hold in unique(m.map_hold.values()):
+            held = run_case(m, name, {**kwargs, "hold": hold})
+            assert held == [f"{hold_key}:down"] + base + [f"{hold_key}:up"], (name, kwargs)
+        for color in unique(m.map_colors.values()):
+            team_key = key_tokens(m, m.map_ingame_key_bindings[color])
+            held = run_case(m, name, {**kwargs, "color": color, "hold": "hold"})
+            assert held == team_key + [f"{hold_key}:down"] + base + [f"{hold_key}:up"], (name, kwargs, color)
+
+
+def test_team_member_only_changes_first_key(readyornot):
+    m = readyornot
+    for name, kwargs in build_cases(m):
+        if name != "cmd_team_member_options":
+            continue
+        base = run_case(m, name, kwargs)
+        for member in unique(m.map_team_members.values()):
+            member_key = key_tokens(m, m.map_ingame_key_bindings[member])
+            result = run_case(m, name, {**kwargs, "team_member": member})
+            assert result == member_key + base[1:], (kwargs, member)
+
+
+def test_no_debug_actions_in_key_bindings(readyornot):
+    """With DEBUG_MODE off, bindings must be real key/mouse actions, not print functions."""
+    for key, action in readyornot.map_ingame_key_bindings.items():
+        assert isinstance(action, (FakeKey, FakeMouse)), key
+        assert not isinstance(action, FakeFunction), key
