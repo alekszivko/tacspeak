@@ -159,7 +159,7 @@ map_door_grenades = {
     "(cs | gas | cs gas)": "gas",
     "(nine bang | nine er | nine banger)": "ninebang",
     "[the] (fourty mil | launcher)": "launcher",
-    "((leader | lead) will | wait for (my | me to)) (grenade | flash bang | bang | flash | stinger | cs | gas | cs gas | fourty mil | launcher)": "leader",
+    "((leader | lead) will | wait for (my | me to)) (grenade | flash bang | bang | flash | stinger | cs | gas | cs gas | nine bang | nine er | nine banger | fourty mil | launcher)": "leader",
 }
 map_door_scan = {
     # todo! in 1.0 some doors don't have all scan options available, update when Void updates
@@ -368,6 +368,9 @@ def cmd_door_options(color, hold, door_option, trapped):
         case "mirror":
             actions += map_ingame_key_bindings["cmd_5"]
         case "disarm":
+            # Disarm is only in the menu on a trapped door, so it is sent as
+            # the trapped-door slot whether or not "trapped" was spoken:
+            # "disarm the door" must work without saying "trapped".
             actions += map_ingame_key_bindings["cmd_6"]
         case "wedge":
             if trapped == "trapped":
