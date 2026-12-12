@@ -23,13 +23,17 @@ that those keys hit the intended entries in the in-game command menu.
 import difflib
 import inspect
 import os
+import re
 
 import pytest
 
 from conftest import FakeFunction, FakeKey, FakeMouse, flatten
 
-SNAPSHOT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                             "snapshots", "readyornot_key_sequences.md")
+SNAPSHOT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "snapshots")
+SNAPSHOT_FILES = {
+    "default": "readyornot_key_sequences.md",
+    "swat_unleashed": "readyornot_key_sequences_swat_unleashed.md",
+}
 UPDATE_SNAPSHOTS = os.environ.get("TACSPEAK_UPDATE_SNAPSHOTS") == "1"
 
 # cmd_* functions whose rules are not added to the grammar (commented out in
@@ -39,6 +43,12 @@ NOT_ACTIVE = {
     "cmd_team_member_options": "rule not added to grammar",
     "cmd_yell": "rule not added to grammar",
 }
+
+NOT_MAPPED = "NOT MAPPED"
+
+
+def is_swat(m):
+    return m.MENU_LAYOUT == "swat_unleashed"
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -51,7 +61,8 @@ def key_tokens(module, action):
     A press-and-release spec built from map_ingame_key_bindings
     (``"<k>:down/<min_delay>, <k>:up"``) becomes ``<k>``, with ``mouse:``
     in front for mouse buttons. Any other spec is kept as written, e.g.
-    ``shift:down``. NULL_ACTION sends no key and is left out.
+    ``shift:down``. NULL_ACTION sends no key and is left out. A command
+    that is not mapped for the menu layout becomes ``NOT MAPPED``.
     """
     tokens = []
     for leaf in flatten(action):
@@ -65,6 +76,8 @@ def key_tokens(module, action):
                 tokens.append(prefix + spec)
         elif leaf is module.NULL_ACTION:
             continue
+        elif isinstance(leaf, FakeFunction) and leaf.function is module.print_not_mapped:
+            tokens.append(NOT_MAPPED)
         else:
             raise AssertionError(f"unexpected action in sequence: {leaf!r}")
     return tokens
@@ -103,11 +116,15 @@ def build_cases(m):
     for option in unique((m.map_door_options | m.map_door_scan).values()):
         for t in trapped:
             add("cmd_door_options", **base, door_option=option, trapped=t)
+    stances = [{"stance": v} for v in unique(m.map_stack_stances.values())] if is_swat(m) else [{}]
+    styles = [{"style": v} for v in unique(m.map_clear_styles.values())] if is_swat(m) else [{}]
     for side in unique(m.map_door_stack_sides.values()):
-        add("cmd_stack_up", **base, side=side)
+        for stance in stances:
+            add("cmd_stack_up", **base, side=side, **stance)
     for tool in unique(m.map_door_breach_tools.values()):
         for grenade in grenades:
-            add("cmd_breach_and_clear", **base, tool=tool, grenade=grenade)
+            for style in styles:
+                add("cmd_breach_and_clear", **base, tool=tool, grenade=grenade, **style)
     add("cmd_pick_lock", **base)
     for option in unique(m.map_ground_options.values()):
         add("cmd_ground_options", **base, ground_option=option)
@@ -139,6 +156,17 @@ def format_args(kwargs):
     return ", ".join(f"{k}={v!r}" for k, v in kwargs.items())
 
 
+def assumption_note(m, name, kwargs):
+    """Steps not seen in a photo, taken to work like the ones that were."""
+    if not is_swat(m):
+        return None
+    if name == "cmd_stack_up" and kwargs["side"] in ("right", "auto"):
+        return "stance step assumed (photographed for split and left only)"
+    if name == "cmd_breach_and_clear" and kwargs["tool"] not in ("open", "kick"):
+        return "grenade and style steps assumed (photographed for kick only)"
+    return None
+
+
 def render_table(m):
     rows = [(name, kwargs, run_case(m, name, kwargs)) for name, kwargs in build_cases(m)]
 
@@ -164,6 +192,15 @@ def render_table(m):
         "This records what the code sends. It does not show whether those keys",
         "reach the intended menu entries in the game.",
         "",
+    ]
+    if is_swat(m):
+        lines += [
+            "Menu layout: `swat_unleashed` (Ready or Not 1.6 with the SWAT Unleashed mod),",
+            "from `docs/menus/1.6-swat-unleashed/`. `NOT MAPPED` means the command sends",
+            "no keys in this layout, because its menu position is not recorded yet.",
+            "",
+        ]
+    lines += [
         "| function | arguments | keys | note |",
         "|---|---|---|---|",
     ]
@@ -171,9 +208,12 @@ def render_table(m):
         notes = []
         if name in NOT_ACTIVE:
             notes.append(NOT_ACTIVE[name])
+        assumption = assumption_note(m, name, kwargs)
+        if assumption:
+            notes.append(assumption)
         others = [{k: v for k, v in other.items() if kwargs[k] != v}
                   for other in same[(name, tuple(keys))] if other != kwargs]
-        if others:
+        if others and keys != [NOT_MAPPED]:
             notes.append("same keys as " + "; ".join(format_args(o) for o in others))
         keys_text = " ".join(keys) if keys else "(no keys)"
         lines.append(f"| `{name}` | {format_args(kwargs)} | {keys_text} | {' / '.join(notes)} |")
@@ -193,9 +233,10 @@ def test_every_cmd_function_has_cases(readyornot):
 
 
 def test_key_sequences_match_snapshot(readyornot):
+    SNAPSHOT_PATH = os.path.join(SNAPSHOT_DIR, SNAPSHOT_FILES[readyornot.MENU_LAYOUT])
     actual = render_table(readyornot)
     if UPDATE_SNAPSHOTS:
-        os.makedirs(os.path.dirname(SNAPSHOT_PATH), exist_ok=True)
+        os.makedirs(SNAPSHOT_DIR, exist_ok=True)
         with open(SNAPSHOT_PATH, "w", encoding="utf-8", newline="\n") as f:
             f.write(actual)
     if not os.path.exists(SNAPSHOT_PATH):
@@ -241,7 +282,10 @@ def test_team_color_only_adds_team_key_first(readyornot):
         for color in unique(m.map_colors.values()):
             team_key = key_tokens(m, m.map_ingame_key_bindings[color])
             colored = run_case(m, name, {**kwargs, "color": color})
-            assert colored == team_key + base, (name, kwargs, color)
+            if base == [NOT_MAPPED]:
+                assert colored == [NOT_MAPPED], (name, kwargs, color)
+            else:
+                assert colored == team_key + base, (name, kwargs, color)
 
 
 def test_hold_wraps_menu_keys_in_hold_key(readyornot):
@@ -249,6 +293,9 @@ def test_hold_wraps_menu_keys_in_hold_key(readyornot):
     hold_key = m.ingame_key_bindings["cmd_hold"]
     for name, kwargs in _cases_with_param(m, "hold"):
         base = run_case(m, name, kwargs)
+        if base == [NOT_MAPPED]:
+            assert run_case(m, name, {**kwargs, "hold": "hold"}) == [NOT_MAPPED], (name, kwargs)
+            continue
         for hold in unique(m.map_hold.values()):
             held = run_case(m, name, {**kwargs, "hold": hold})
             assert held == [f"{hold_key}:down"] + base + [f"{hold_key}:up"], (name, kwargs)
@@ -264,6 +311,8 @@ def test_team_member_only_changes_first_key(readyornot):
         if name != "cmd_team_member_options":
             continue
         base = run_case(m, name, kwargs)
+        if base == [NOT_MAPPED]:
+            continue
         for member in unique(m.map_team_members.values()):
             member_key = key_tokens(m, m.map_ingame_key_bindings[member])
             result = run_case(m, name, {**kwargs, "team_member": member})
@@ -275,3 +324,32 @@ def test_no_debug_actions_in_key_bindings(readyornot):
     for key, action in readyornot.map_ingame_key_bindings.items():
         assert isinstance(action, (FakeKey, FakeMouse)), key
         assert not isinstance(action, FakeFunction), key
+
+
+def _extra_names(rule_class):
+    """Names of a rule's extras: Choice(name, ...) or Optional(child, name, ...)."""
+    names = set()
+    for extra in getattr(rule_class, "extras", []):
+        if type(extra).__name__ == "Optional":
+            names.add(extra.args[1])
+        else:
+            names.add(extra.args[0])
+    return names
+
+
+def test_every_spec_reference_has_an_extra(readyornot):
+    """A <name> in a spec without a matching extra only fails when the grammar loads on Windows."""
+    rule_classes = [obj for obj in vars(readyornot).values()
+                    if isinstance(obj, type) and isinstance(getattr(obj, "spec", None), str)]
+    assert rule_classes
+    for rule_class in rule_classes:
+        referenced = set(re.findall(r"<(\w+)>", rule_class.spec))
+        assert referenced <= _extra_names(rule_class), (rule_class.__name__, referenced)
+
+
+def test_every_spec_extra_has_a_default_or_is_required(readyornot):
+    """Extras read with extras[...] in _process_recognition must be spoken or have a default."""
+    for name in ("StackUp", "BreachAndClear"):
+        rule_class = getattr(readyornot, name)
+        for key in ("stance",) if name == "StackUp" else ("style",):
+            assert key in rule_class.defaults, (name, key)

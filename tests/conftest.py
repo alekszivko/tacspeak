@@ -134,7 +134,7 @@ class FakeKaldiRule(object):
     pass
 
 
-def _make_stub_modules():
+def _make_stub_modules(menu_layout):
     dragonfly = types.ModuleType("dragonfly")
     for name in ("BasicRule", "CompoundRule", "MappingRule"):
         setattr(dragonfly, name, type(name, (FakeRule,), {}))
@@ -161,6 +161,7 @@ def _make_stub_modules():
     user_settings.DEBUG_MODE = False
     user_settings.DEBUG_HEAVY_DUMP_GRAMMAR = False
     user_settings.USE_NOISE_SINK = False
+    user_settings.MENU_LAYOUT = menu_layout
 
     return {
         "dragonfly": dragonfly,
@@ -170,9 +171,9 @@ def _make_stub_modules():
     }
 
 
-def load_readyornot():
+def load_readyornot(menu_layout="default"):
     """A fresh copy of the Ready or Not grammar module, loaded against stand-in packages."""
-    stubs = _make_stub_modules()
+    stubs = _make_stub_modules(menu_layout)
     saved = {name: sys.modules.get(name) for name in stubs}
     sys.modules.update(stubs)
     try:
@@ -192,10 +193,13 @@ def load_readyornot():
     return module
 
 
-@pytest.fixture(scope="session")
-def readyornot():
-    """The Ready or Not grammar module, shared by tests that only read it."""
-    return load_readyornot()
+MENU_LAYOUTS = ["default", "swat_unleashed"]
+
+
+@pytest.fixture(scope="session", params=MENU_LAYOUTS)
+def readyornot(request):
+    """The Ready or Not grammar module, once per menu layout, shared by tests that only read it."""
+    return load_readyornot(request.param)
 
 
 def flatten(action):

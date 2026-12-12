@@ -33,6 +33,14 @@ try:
 except Exception:
     USE_NOISE_SINK = False
 
+# which in-game command menu layout to send keys for:
+#  "default" for the game without mods
+#  "swat_unleashed" for the SWAT Unleashed mod (see docs/menus/1.6-swat-unleashed/)
+try:
+    MENU_LAYOUT = (sys.modules["user_settings"]).MENU_LAYOUT
+except Exception:
+    MENU_LAYOUT = "default"
+
 # DEBUG_MODE = True # if you want to override
 # DEBUG_HEAVY_DUMP_GRAMMAR = True # if you want to override
 # USE_NOISE_SINK = False # if you want to override
@@ -161,6 +169,17 @@ map_door_grenades = {
     "[the] (fourty mil | launcher)": "launcher",
     "((leader | lead) will | wait for (my | me to)) (grenade | flash bang | bang | flash | stinger | cs | gas | cs gas | fourty mil | launcher)": "leader",
 }
+map_stack_stances = {
+    # SWAT Unleashed only
+    "aggressive": "aggressive",
+    "defensive": "defensive",
+}
+map_clear_styles = {
+    # SWAT Unleashed only
+    "dynamic": "dynamic",
+    "deliberate": "deliberate",
+    "strong wall": "strong wall",
+}
 map_door_scan = {
     # todo! in 1.0 some doors don't have all scan options available, update when Void updates
     "scan": "pie",
@@ -261,6 +280,16 @@ def invert_squash_map(my_map):
 NULL_ACTION = Function(lambda: print("NULL_ACTION")
                        if DEBUG_NOCMD_PRINT_ONLY else None)
 
+def print_not_mapped(command):
+    print(f"{command} is not mapped for MENU_LAYOUT={MENU_LAYOUT} yet, no keys sent")
+
+def action_not_mapped(command):
+    """
+    Return an action that sends no keys, for a command whose menu position is
+    not recorded for MENU_LAYOUT yet
+    """
+    return Function(print_not_mapped, command=command)
+
 def action_hold(direction):
     """
     press "down" or release "up" the hold command key (on execution)
@@ -278,6 +307,8 @@ def cmd_execute_or_cancel_held_order(color, execute_or_cancel):
     """
     Press & release command keys for team to execute held order
     """
+    if MENU_LAYOUT == "swat_unleashed":
+        return action_not_mapped("execute or cancel held order")
     actions = cmd_select_team(color)
     actions += map_ingame_key_bindings["cmd_menu"]
     match execute_or_cancel:
@@ -350,11 +381,16 @@ def cmd_door_options(color, hold, door_option, trapped):
     Press & release command keys for team to mirror under, wedge, cover, open, 
     # close the door (on execution)
     """
+    if MENU_LAYOUT == "swat_unleashed" and (door_option not in ("mirror", "wedge", "cover", "open")
+                                            or trapped == "trapped"):
+        return action_not_mapped(f"{door_option} {trapped} door")
     actions = cmd_select_team(color)
     # start hold for command
     if hold == "hold":
         actions += action_hold("down")
     actions += map_ingame_key_bindings["cmd_menu"]
+    if MENU_LAYOUT == "swat_unleashed":
+        actions += map_ingame_key_bindings["cmd_2"] # context orders
     match door_option:
         case "slide":
             actions += map_ingame_key_bindings["cmd_4"]
@@ -491,7 +527,7 @@ class UseTheWand(CompoundRule):
 
 # ------------------------------------------------------------------
 
-def cmd_stack_up(color, hold, side):
+def cmd_stack_up(color, hold, side, stance="aggressive"):
     """
     Press & release command keys for team to stack up (on execution)
     """
@@ -500,6 +536,8 @@ def cmd_stack_up(color, hold, side):
     if hold == "hold":
         actions += action_hold("down")
     actions += map_ingame_key_bindings["cmd_menu"]
+    if MENU_LAYOUT == "swat_unleashed":
+        actions += map_ingame_key_bindings["cmd_2"] # context orders
     actions += map_ingame_key_bindings["cmd_1"]
     # todo! in 1.0 some doors don't have all stack options available, update if/when Void update
     match side: 
@@ -511,6 +549,12 @@ def cmd_stack_up(color, hold, side):
             actions += map_ingame_key_bindings["cmd_3"]
         case "auto":
             actions += map_ingame_key_bindings["cmd_4"]
+    if MENU_LAYOUT == "swat_unleashed":
+        match stance:
+            case "aggressive":
+                actions += map_ingame_key_bindings["cmd_1"]
+            case "defensive":
+                actions += map_ingame_key_bindings["cmd_2"]
     # end hold for command
     if hold == "hold":
         actions += action_hold("up")
@@ -525,15 +569,17 @@ class StackUp(CompoundRule):
     spec_2 = "stack [up] [<side>]"
     spec_3 = "<side> stack"
     spec_end = "[(on (the | that) door [way] | there | here)]"
-    spec = f"{spec_start} ({spec_1} | {spec_2} | {spec_3}) {spec_end}"
+    spec_stance = " [<stance>]" if MENU_LAYOUT == "swat_unleashed" else ""
+    spec = f"{spec_start} ({spec_1} | {spec_2} | {spec_3}){spec_stance} {spec_end}"
     extras = [
         Optional(Choice("color_choice", map_colors), "color", "current"),
         Optional(Choice("hold_choice", map_hold), "hold", "go"),
         Choice("side", map_door_stack_sides),
-    ]
+    ] + ([Choice("stance", map_stack_stances)] if MENU_LAYOUT == "swat_unleashed" else [])
     defaults = {
         "color": "current",
         "hold": "go",
+        "stance": "aggressive",
         # todo! in 1.0 some doors don't have all stack options available, change to "auto" if/when Void update
         # keeping as "split" for now because it's cmd_1 and don't want to swap off primary weapon if stack options 
         # aren't available
@@ -544,12 +590,13 @@ class StackUp(CompoundRule):
         color = extras["color"]
         hold = extras["hold"]
         side = extras["side"]
-        print(f"{color} team {hold} stack up {side}")
-        cmd_stack_up(color, hold, side).execute()
+        stance = extras["stance"]
+        print(f"{color} team {hold} stack up {side} {stance}")
+        cmd_stack_up(color, hold, side, stance).execute()
 
 # ------------------------------------------------------------------
 
-def cmd_breach_and_clear(color, hold, tool, grenade):
+def cmd_breach_and_clear(color, hold, tool, grenade, style="dynamic"):
     """
     Press & release command keys for team to breach & clear (on execution)
     """
@@ -558,6 +605,8 @@ def cmd_breach_and_clear(color, hold, tool, grenade):
     if hold == "hold":
         actions += action_hold("down")
     actions += map_ingame_key_bindings["cmd_menu"]
+    if MENU_LAYOUT == "swat_unleashed":
+        actions += map_ingame_key_bindings["cmd_2"] # context orders
     if tool == "open":
         actions += map_ingame_key_bindings["cmd_2"]
     else:
@@ -588,6 +637,14 @@ def cmd_breach_and_clear(color, hold, tool, grenade):
             actions += map_ingame_key_bindings["cmd_6"]
         case "leader":
             actions += map_ingame_key_bindings["cmd_7"]
+    if MENU_LAYOUT == "swat_unleashed":
+        match style:
+            case "dynamic":
+                actions += map_ingame_key_bindings["cmd_1"]
+            case "deliberate":
+                actions += map_ingame_key_bindings["cmd_2"]
+            case "strong wall":
+                actions += map_ingame_key_bindings["cmd_3"]
     # end hold for command
     if hold == "hold":
         actions += action_hold("up")
@@ -610,7 +667,7 @@ class BreachAndClear(CompoundRule):
     # "gold breach and clear use the fourty mil"
     # "blue move in and clear it"
 
-    spec_start = "<color> [team] <hold>"
+    spec_start = "<color> [team] <hold>" + (" [<style>]" if MENU_LAYOUT == "swat_unleashed" else "")
     spec_tool = "[<tool>] [the door]"
     spec_grenade = "[(throw | deploy | use)] <grenade> [grenade]"
     spec_clear = "([then] breach and clear | (then | and) clear | [(then | and)] clear it | [then] move in and clear [it])"
@@ -621,12 +678,13 @@ class BreachAndClear(CompoundRule):
         Optional(Choice("hold_choice", map_hold), "hold", "go"),
         Choice("tool", map_door_breach_tools),
         Optional(Choice("grenade_choice", map_door_grenades), "grenade", "none"),
-    ]
+    ] + ([Choice("style", map_clear_styles)] if MENU_LAYOUT == "swat_unleashed" else [])
     defaults = {
         "color": "current",
         "hold": "go",
         "tool": "open",
         "grenade": "none",
+        "style": "dynamic",
     }
 
     def _process_recognition(self, node, extras):
@@ -634,8 +692,9 @@ class BreachAndClear(CompoundRule):
         hold = extras["hold"]
         tool = extras["tool"]
         grenade = extras["grenade"]
-        print(f"{color} team {hold} {tool} the door {grenade} breach and clear")
-        cmd_breach_and_clear(color, hold, tool, grenade).execute()
+        style = extras["style"]
+        print(f"{color} team {hold} {style} {tool} the door {grenade} breach and clear")
+        cmd_breach_and_clear(color, hold, tool, grenade, style).execute()
 
 # ------------------------------------------------------------------
 
@@ -644,6 +703,8 @@ def cmd_pick_lock(color, hold):
     Press & release command keys for the team to move to location
     - assumes player is looking at door
     """
+    if MENU_LAYOUT == "swat_unleashed":
+        return action_not_mapped("pick lock")
     actions = cmd_select_team(color)
     # start hold for command
     if hold == "hold":
@@ -683,6 +744,8 @@ def cmd_ground_options(color, hold, ground_option):
     Press & release command keys for the team to move, cover, halt (hold), search area
     - assumes player is not looking at person or door
     """
+    if MENU_LAYOUT == "swat_unleashed":
+        return action_not_mapped("ground options")
     actions = cmd_select_team(color)
     # start hold for command
     if hold == "hold":
@@ -734,6 +797,8 @@ def cmd_fallin(color, hold, formation):
     Press & release command keys for team to fall in (on execution) 
     - assumes player is not looking at person or door
     """
+    if MENU_LAYOUT == "swat_unleashed":
+        return action_not_mapped("fall in")
     actions = cmd_select_team(color)
     # start hold for command
     if hold == "hold":
@@ -786,6 +851,8 @@ def cmd_use_deployable(color, hold, deployable):
     Press & release command keys for the team to use deployable (on execution) 
     - assumes player is not looking at person or door
     """
+    if MENU_LAYOUT == "swat_unleashed":
+        return action_not_mapped("deploy")
     actions = cmd_select_team(color)
     # start hold for command
     if hold == "hold":
@@ -840,6 +907,8 @@ def cmd_npc_player_interact(interaction):
     Press & release command keys for player to interact with target (on execution) 
     - assumes player is looking at person
     """
+    if MENU_LAYOUT == "swat_unleashed":
+        return action_not_mapped("player to NPC")
     actions = map_ingame_key_bindings["cmd_menu"]
     match interaction:
         case "move here":
@@ -877,6 +946,8 @@ def cmd_npc_team_restrain(color):
     Press & release command keys for team to restrain NPC target (on execution) 
     - assumes player is looking at person
     """
+    if MENU_LAYOUT == "swat_unleashed":
+        return action_not_mapped("restrain")
     actions = cmd_select_team(color)
     actions += map_ingame_key_bindings["cmd_menu"]
     actions += map_ingame_key_bindings["cmd_1"]
@@ -910,6 +981,8 @@ def cmd_npc_team_deploy(color, deployable):
     Press & release command keys for team to use deployable on NPC target (on execution) 
     - assumes player is looking at person
     """
+    if MENU_LAYOUT == "swat_unleashed":
+        return action_not_mapped("subdue")
     actions = cmd_select_team(color)
     actions += map_ingame_key_bindings["cmd_menu"]
     actions += map_ingame_key_bindings["cmd_3"]
@@ -979,6 +1052,8 @@ def cmd_team_member_options(team_member, option, additional_option):
     """
     Press & release command keys for interacting with individual team member (on execution) 
     """
+    if MENU_LAYOUT == "swat_unleashed":
+        return action_not_mapped("team member options")
     actions = map_ingame_key_bindings[team_member]
     actions += map_ingame_key_bindings["cmd_menu"]
     match option:
