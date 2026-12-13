@@ -186,7 +186,7 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='flashbang', style='deliberate', throw='right' | mouse:middle 2 2 2 3 2 |  |
 | `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='flashbang', depth='deep' | mouse:middle 2 2 2 4 1 1 |  |
 | `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='flashbang', depth='deep', throw='left' | mouse:middle 2 2 2 4 2 1 |  |
-| `cmd_pick_lock` | color='current', hold='go' | NOT MAPPED |  |
+| `cmd_pick_lock` | color='current', hold='go' | mouse:middle 2 2 | Pick Lock position taken from the game without mods (not photographed) |
 | `cmd_ground_options` | color='current', hold='go', ground_option='move' | mouse:middle 1 1 |  |
 | `cmd_ground_options` | color='current', hold='go', ground_option='cover' | NOT MAPPED |  |
 | `cmd_ground_options` | color='current', hold='go', ground_option='halt' | mouse:middle 4 | same keys as ground_option='resume' |

@@ -176,6 +176,8 @@ def assumption_note(m, name, kwargs):
         return None
     if name == "cmd_stack_up" and kwargs["side"] in ("right", "auto"):
         return "stance step assumed (photographed for split and left only)"
+    if name == "cmd_pick_lock":
+        return "Pick Lock position taken from the game without mods (not photographed)"
     if name == "cmd_use_deployable":
         return "Deploy sub-menu taken from the game without mods (not photographed)"
     if name == "cmd_breach_and_clear" and kwargs["tool"] not in ("open", "kick"):

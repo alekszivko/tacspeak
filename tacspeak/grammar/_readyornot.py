@@ -827,13 +827,15 @@ def cmd_pick_lock(color, hold):
     Press & release command keys for the team to move to location
     - assumes player is looking at door
     """
-    if MENU_LAYOUT == "swat_unleashed":
-        return action_not_mapped("pick lock")
     actions = cmd_select_team(color)
     # start hold for command
     if hold == "hold":
         actions += action_hold("down")
     actions += map_ingame_key_bindings["cmd_menu"]
+    if MENU_LAYOUT == "swat_unleashed":
+        # Context Orders keeps the order of the door menu without mods, where Pick Lock is 2
+        # on a locked door; not photographed yet
+        actions += map_ingame_key_bindings["cmd_2"] # context orders
     # todo! check in 1.0
     actions += map_ingame_key_bindings["cmd_2"]
     # end hold for command

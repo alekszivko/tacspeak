@@ -304,6 +304,12 @@ the right shows "[QUEUED] <order>" under each officer and, below it,
 the team key if a team is named. Cancelling a queued order is not
 recorded yet.
 
+## Pick Lock (not photographed)
+
+Context Orders keeps the order of the door menu of the game without mods,
+where entry 2 is Pick Lock on a locked door. Tacspeak sends Context
+Orders 2, then 2.
+
 ## Deploy (not photographed)
 
 Deploy is entry 5 of the top level. Its sub-menu is not photographed yet;
