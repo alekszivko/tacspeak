@@ -740,13 +740,15 @@ class BreachAndClear(CompoundRule):
     spec_grenade = "[(throw | deploy | use)] <grenade> [grenade]"
     spec_clear = "([then] breach and clear | (then | and) clear | [(then | and)] clear it | [then] move in and clear [it])"
 
-    spec = f"{spec_start} {spec_tool} ({spec_grenade} {spec_clear} | {spec_clear} {spec_grenade})"
+    spec_style_end = " [<style_end>]" if MENU_LAYOUT == "swat_unleashed" else ""
+    spec = f"{spec_start} {spec_tool} ({spec_grenade} {spec_clear} | {spec_clear} {spec_grenade}){spec_style_end}"
     extras = [
         Optional(Choice("color_choice", map_colors), "color", "current"),
         Optional(Choice("hold_choice", map_hold), "hold", "go"),
         Choice("tool", map_door_breach_tools),
         Optional(Choice("grenade_choice", map_door_grenades), "grenade", "none"),
-    ] + ([Choice("style", map_clear_styles)] if MENU_LAYOUT == "swat_unleashed" else []) + extras_door_choice
+    ] + ([Choice("style", map_clear_styles), Choice("style_end", map_clear_styles)]
+         if MENU_LAYOUT == "swat_unleashed" else []) + extras_door_choice
     defaults = {
         "color": "current",
         "hold": "go",
@@ -761,7 +763,7 @@ class BreachAndClear(CompoundRule):
         hold = extras["hold"]
         tool = extras["tool"]
         grenade = extras["grenade"]
-        style = extras["style"]
+        style = extras.get("style_end", extras["style"]) # style may be said first or last
         door_choice = extras["door_choice"]
         print(f"{color} team {hold} {style} {tool} the door {grenade} breach and clear" + door_choice_note(door_choice))
         cmd_breach_and_clear(color, hold, tool, grenade, style, door_choice).execute()
