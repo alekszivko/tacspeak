@@ -234,8 +234,8 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='charlie' | alt+1 2 3 |  |
 | `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='delta' | alt+1 2 4 |  |
 | `cmd_team_member_options` | team_member='alpha', option='search', additional_option='' | alt+1 4 |  |
-| `cmd_team_member_options` | team_member='alpha', option='temporary cover', additional_option='' | NOT MAPPED |  |
-| `cmd_team_member_options` | team_member='alpha', option='temporary cover', additional_option='here' | alt+1 3 3 1 |  |
+| `cmd_team_member_options` | team_member='alpha', option='temporary cover', additional_option='' | alt+1 3 3 1 | same keys as additional_option='here' |
+| `cmd_team_member_options` | team_member='alpha', option='temporary cover', additional_option='here' | alt+1 3 3 1 | same keys as additional_option='' |
 | `cmd_team_member_options` | team_member='alpha', option='temporary cover', additional_option='my position' | alt+1 3 3 2 |  |
 | `cmd_team_member_options` | team_member='alpha', option='temporary cover', additional_option='door' | alt+1 3 3 3 |  |
 | `cmd_team_member_options` | team_member='alpha', option='temporary cover', additional_option='target' | NOT MAPPED |  |

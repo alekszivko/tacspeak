@@ -1226,6 +1226,7 @@ def swat_unleashed_team_member_options(team_member, option, additional_option):
         ("swap", "charlie"): [2, 3],
         ("swap", "delta"): [2, 4],
         ("release cover", ""): [3, 1],
+        ("temporary cover", ""): [3, 3, 1], # plain "temporary cover" means here
         ("temporary cover", "here"): [3, 3, 1],
         ("temporary cover", "my position"): [3, 3, 2],
         ("temporary cover", "door"): [3, 3, 3],
