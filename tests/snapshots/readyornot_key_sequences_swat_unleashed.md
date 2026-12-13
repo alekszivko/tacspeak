@@ -216,8 +216,8 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_select_team_member` | team_member='bravo' | alt+2 |  |
 | `cmd_select_team_member` | team_member='charlie' | alt+3 |  |
 | `cmd_select_team_member` | team_member='delta' | alt+4 |  |
-| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='' | alt+1 mouse:middle 1 |  |
-| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='here' | alt+1 mouse:middle 1 1 |  |
+| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='' | alt+1 mouse:middle 1 1 | same keys as additional_option='here' |
+| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='here' | alt+1 mouse:middle 1 1 | same keys as additional_option='' |
 | `cmd_team_member_options` | team_member='alpha', option='move', additional_option='here then back' | alt+1 mouse:middle 1 3 |  |
 | `cmd_team_member_options` | team_member='alpha', option='move', additional_option='fall in' | alt+1 mouse:middle 1 2 | same keys as option='fall in', additional_option='' |
 | `cmd_team_member_options` | team_member='alpha', option='move', additional_option='my position' | alt+1 mouse:middle 1 4 |  |
@@ -228,7 +228,7 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='target' | NOT MAPPED |  |
 | `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='unfocus' | NOT MAPPED |  |
 | `cmd_team_member_options` | team_member='alpha', option='unfocus', additional_option='' | NOT MAPPED |  |
-| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='' | alt+1 mouse:middle 2 |  |
+| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='' | NOT MAPPED |  |
 | `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='alpha' | alt+1 mouse:middle 2 1 |  |
 | `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='bravo' | alt+1 mouse:middle 2 2 |  |
 | `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='charlie' | alt+1 mouse:middle 2 3 |  |

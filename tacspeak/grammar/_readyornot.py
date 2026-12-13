@@ -1211,13 +1211,12 @@ def swat_unleashed_team_member_options(team_member, option, additional_option):
     - menu: Move... 1, Swap With... 2, Cover 3, Search Area 4
     """
     keys = {
-        ("move", ""): [1],
+        ("move", ""): [1, 1], # plain "move" means move here, so no sub-menu is left open
         ("move", "here"): [1, 1],
         ("move", "fall in"): [1, 2],
         ("move", "here then back"): [1, 3],
         ("move", "my position"): [1, 4],
         ("fall in", ""): [1, 2],
-        ("swap", ""): [2],
         ("swap", "alpha"): [2, 1],
         ("swap", "bravo"): [2, 2],
         ("swap", "charlie"): [2, 3],
