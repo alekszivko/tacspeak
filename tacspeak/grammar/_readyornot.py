@@ -133,6 +133,11 @@ else:
                                else Key(key_spec(v))
                                for k, v in ingame_key_bindings.items()}
 
+if MENU_LAYOUT == "swat_unleashed" and not DEBUG_NOCMD_PRINT_ONLY:
+    # menus need a moment to open with SWAT Unleashed, see submenu_delay
+    _menu_button = ingame_key_bindings["cmd_menu"].replace("mouse_", "")
+    map_ingame_key_bindings["cmd_menu"] = Mouse(f'{_menu_button}:down/{min_delay}, {_menu_button}:up/{submenu_delay}')
+
 # print key bindings
 print("-- Ready or Not keybindings --")
 for (k, v) in map_ingame_key_bindings.items():
@@ -361,9 +366,9 @@ def action_door_choice(door_choice):
     """
     match door_choice:
         case "this":
-            return map_ingame_key_bindings["cmd_1"]
+            return submenu_key(1)
         case "other":
-            return map_ingame_key_bindings["cmd_2"]
+            return submenu_key(2)
     return NULL_ACTION
 
 def action_not_mapped(command):
@@ -475,7 +480,7 @@ def cmd_door_options(color, hold, door_option, trapped, door_choice="none"):
         actions += action_hold("down")
     actions += map_ingame_key_bindings["cmd_menu"]
     if MENU_LAYOUT == "swat_unleashed":
-        actions += map_ingame_key_bindings["cmd_2"] # context orders
+        actions += submenu_key(2) # context orders
         actions += action_door_choice(door_choice)
     match door_option:
         case "slide":
@@ -631,9 +636,9 @@ def cmd_stack_up(color, hold, side, stance="aggressive", door_choice="none"):
         actions += action_hold("down")
     actions += map_ingame_key_bindings["cmd_menu"]
     if MENU_LAYOUT == "swat_unleashed":
-        actions += map_ingame_key_bindings["cmd_2"] # context orders
+        actions += submenu_key(2) # context orders
         actions += action_door_choice(door_choice)
-    actions += map_ingame_key_bindings["cmd_1"]
+    actions += submenu_key(1)
     # todo! in 1.0 some doors don't have all stack options available, update if/when Void update
     match side: 
         case "split":
@@ -704,23 +709,23 @@ def cmd_breach_and_clear(color, hold, tool, grenade, style="dynamic", door_choic
         actions += action_hold("down")
     actions += map_ingame_key_bindings["cmd_menu"]
     if MENU_LAYOUT == "swat_unleashed":
-        actions += map_ingame_key_bindings["cmd_2"] # context orders
+        actions += submenu_key(2) # context orders
         actions += action_door_choice(door_choice)
     if tool == "open":
-        actions += map_ingame_key_bindings["cmd_2"]
+        actions += submenu_key(2)
     else:
-        actions += map_ingame_key_bindings["cmd_3"]
+        actions += submenu_key(3)
         match tool:
             case "kick":
-                actions += map_ingame_key_bindings["cmd_1"]
+                actions += submenu_key(1)
             case "shotgun":
-                actions += map_ingame_key_bindings["cmd_2"]
+                actions += submenu_key(2)
             case "c2":
-                actions += map_ingame_key_bindings["cmd_3"]
+                actions += submenu_key(3)
             case "ram":
-                actions += map_ingame_key_bindings["cmd_4"]
+                actions += submenu_key(4)
             case "leader":
-                actions += map_ingame_key_bindings["cmd_5"]
+                actions += submenu_key(5)
     match grenade:
         case "none":
             actions += submenu_key(1)
@@ -877,7 +882,7 @@ def cmd_ground_options(color, hold, ground_option):
     actions += map_ingame_key_bindings["cmd_menu"]
     match ground_option:
         case "move":
-            actions += map_ingame_key_bindings["cmd_1"]
+            actions += submenu_key(1)
         case "cover":
             actions += map_ingame_key_bindings["cmd_3"]
         case "halt":
@@ -887,13 +892,13 @@ def cmd_ground_options(color, hold, ground_option):
         case "search":
             actions += map_ingame_key_bindings["cmd_6"]
         case "temporary cover":
-            actions += map_ingame_key_bindings["cmd_3"]
+            actions += submenu_key(3)
             actions += map_ingame_key_bindings["cmd_3"]
         case "persistent cover":
-            actions += map_ingame_key_bindings["cmd_3"]
+            actions += submenu_key(3)
             actions += map_ingame_key_bindings["cmd_4"]
         case "release cover":
-            actions += map_ingame_key_bindings["cmd_3"]
+            actions += submenu_key(3)
             actions += map_ingame_key_bindings["cmd_1"]
     if MENU_LAYOUT == "swat_unleashed" and ground_option == "move":
         actions += map_ingame_key_bindings["cmd_1"] # movement / move to
@@ -963,7 +968,7 @@ def swat_unleashed_fallin(color, hold, formation):
     if hold == "hold":
         actions += action_hold("down")
     actions += map_ingame_key_bindings["cmd_menu"]
-    actions += map_ingame_key_bindings["cmd_1"]
+    actions += submenu_key(1)
     match formation:
         case "single":
             actions += map_ingame_key_bindings["cmd_2"]
