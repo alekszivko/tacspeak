@@ -6,7 +6,7 @@ DEBUG_HEAVY_DUMP_GRAMMAR = False                # expensive on memory, don't set
                                                 # - generates a .debug_grammar_*.txt that describes the spec of the active commands
 USE_NOISE_SINK = False                           # load NoiseSink rule(s), if it's setup in the grammar module.
                                                 # - it should partially capture other noises and words outside of commands, and do nothing.
-MENU_LAYOUT = "default"                         # which in-game command menu to send keys for:
+MENU_LAYOUT = "swat_unleashed"                  # which in-game command menu to send keys for:
                                                 # - "default" for Ready or Not without mods
                                                 # - "swat_unleashed" for the SWAT Unleashed mod. Commands whose menu positions
                                                 #   aren't recorded yet send no keys and print a message instead.
