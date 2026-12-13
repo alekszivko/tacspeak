@@ -74,6 +74,8 @@ modifier_key_delay = 20
 # wait after a key that opens a menu added by SWAT Unleashed (officer menus, stance, clearing
 # style): the mod builds it a moment later, and a key sent earlier is lost
 submenu_delay = 15
+# how long a menu key is held down with SWAT Unleashed: a shorter press is missed by its menus
+menu_key_hold = 10
 
 # map of action to in-game key bindings
 # https://dragonfly.readthedocs.io/en/latest/actions.html#key-names
@@ -137,6 +139,10 @@ if MENU_LAYOUT == "swat_unleashed" and not DEBUG_NOCMD_PRINT_ONLY:
     # menus need a moment to open with SWAT Unleashed, see submenu_delay
     _menu_button = ingame_key_bindings["cmd_menu"].replace("mouse_", "")
     map_ingame_key_bindings["cmd_menu"] = Mouse(f'{_menu_button}:down/{min_delay}, {_menu_button}:up/{submenu_delay}')
+    # hold menu keys as long as a quick press by hand, see menu_key_hold
+    for _k in [f"cmd_{n}" for n in range(1, 10)] + ["cmd_back"]:
+        _v = ingame_key_bindings[_k]
+        map_ingame_key_bindings[_k] = Key(f'{_v}:down/{menu_key_hold}, {_v}:up/{min_delay}')
 
 # print key bindings
 print("-- Ready or Not keybindings --")
@@ -358,7 +364,7 @@ def submenu_key(n):
     if MENU_LAYOUT != "swat_unleashed" or DEBUG_NOCMD_PRINT_ONLY:
         return map_ingame_key_bindings[f"cmd_{n}"]
     k = ingame_key_bindings[f"cmd_{n}"]
-    return Key(f'{k}:down/{min_delay}, {k}:up/{submenu_delay}')
+    return Key(f'{k}:down/{menu_key_hold}, {k}:up/{submenu_delay}')
 
 def action_door_choice(door_choice):
     """

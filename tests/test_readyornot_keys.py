@@ -59,7 +59,8 @@ def key_tokens(module, action):
     The keys ``action`` sends, as short tokens.
 
     A press-and-release spec built from map_ingame_key_bindings
-    (``"<k>:down/<min_delay>, <k>:up"``) becomes ``<k>``, with ``mouse:``
+    (``"<k>:down/<min_delay>, <k>:up"``, or with other hold and pause
+    times) becomes ``<k>``, with ``mouse:``
     in front for mouse buttons. Any other spec is kept as written, e.g.
     ``shift:down``. NULL_ACTION sends no key and is left out. A command
     that is not mapped for the menu layout becomes ``NOT MAPPED``.
@@ -72,7 +73,7 @@ def key_tokens(module, action):
             name = spec.split(":", 1)[0]
             combo = re.fullmatch(r"(\w+):down/[\d.]+, (\w+):down/[\d.]+, \2:up/[\d.]+, \1:up/[\d.]+", spec)
             if spec == f"{name}:down/{module.min_delay}, {name}:up" or re.fullmatch(
-                    re.escape(f"{name}:down/{module.min_delay}, {name}:up/") + r"[\d.]+", spec):
+                    re.escape(f"{name}:down/") + r"[\d.]+" + re.escape(f", {name}:up/") + r"[\d.]+", spec):
                 tokens.append(prefix + name)
             elif combo:
                 tokens.append(prefix + combo.group(1) + "+" + combo.group(2))
