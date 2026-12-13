@@ -153,6 +153,9 @@ it goes straight to Select To Execute.
 | Depth: Shallow (switch) | 4 |
 | Back | Tab |
 
+Depth starts at Shallow every time the menu opens. Entry 4 switches it to
+Deep (and back) and the menu stays open.
+
 ## Context Orders / Open / Select To Execute
 
 | Entry | Key |
