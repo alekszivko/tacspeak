@@ -257,7 +257,9 @@ Top level with one officer selected (title shows the officer's name).
 ## Key bindings
 
 Single officers alpha to delta are selected with Alt+1 to Alt+4. Reported
-as the mod's default key bindings; not photographed.
+as the mod's default key bindings; not photographed. Selecting an officer
+this way opens their menu (see Single officer) without the command menu
+key; pressing the command menu key afterwards closes it again.
 
 ## Not recorded yet
 
