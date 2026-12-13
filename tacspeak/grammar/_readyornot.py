@@ -71,6 +71,8 @@ min_delay = 3.3  # 100/(30 fps) = 3.3 (/100 seconds between frames)
 # wait after a "<modifier>+<key>" binding (e.g. selecting an officer) before the next key,
 # so the game has switched before the command menu opens
 modifier_key_delay = 20
+# wait between menu keys for one officer: SWAT Unleashed builds each sub-menu a moment later
+officer_key_delay = 15
 
 # map of action to in-game key bindings
 # https://dragonfly.readthedocs.io/en/latest/actions.html#key-names
@@ -1237,7 +1239,11 @@ def swat_unleashed_team_member_options(team_member, option, additional_option):
     # selecting the officer (Alt+1 to Alt+4) opens their menu, so no menu key here
     actions = map_ingame_key_bindings[team_member]
     for key in keys:
-        actions += map_ingame_key_bindings[f"cmd_{key}"]
+        if DEBUG_NOCMD_PRINT_ONLY:
+            actions += map_ingame_key_bindings[f"cmd_{key}"]
+        else:
+            k = ingame_key_bindings[f"cmd_{key}"]
+            actions += Key(f'{k}:down/{min_delay}, {k}:up/{officer_key_delay}')
     return actions
 
 class TeamMemberOptions(CompoundRule):
