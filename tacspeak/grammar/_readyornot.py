@@ -211,6 +211,12 @@ map_door_choices = {
 }
 spec_door_choice = " [<door_choice>]" if MENU_LAYOUT == "swat_unleashed" else ""
 extras_door_choice = [Choice("door_choice", map_door_choices)] if MENU_LAYOUT == "swat_unleashed" else []
+map_throw_positions = {
+    # SWAT Unleashed only: where the grenade goes, asked after the grenade and before the style
+    "(center | middle)": "center",
+    "left": "left",
+    "right": "right",
+}
 map_door_scan = {
     # todo! in 1.0 some doors don't have all scan options available, update when Void updates
     "scan": "pie",
@@ -682,7 +688,7 @@ class StackUp(CompoundRule):
 
 # ------------------------------------------------------------------
 
-def cmd_breach_and_clear(color, hold, tool, grenade, style="dynamic", door_choice="none"):
+def cmd_breach_and_clear(color, hold, tool, grenade, style="dynamic", door_choice="none", throw="center"):
     """
     Press & release command keys for team to breach & clear (on execution)
     """
@@ -724,6 +730,15 @@ def cmd_breach_and_clear(color, hold, tool, grenade, style="dynamic", door_choic
             actions += submenu_key(6)
         case "leader":
             actions += submenu_key(7)
+    if MENU_LAYOUT == "swat_unleashed" and grenade != "none":
+        # with a grenade the mod asks where to throw it: Center 1, Left 2, Right 3 (4 toggles depth)
+        match throw:
+            case "center":
+                actions += submenu_key(1)
+            case "left":
+                actions += submenu_key(2)
+            case "right":
+                actions += submenu_key(3)
     if MENU_LAYOUT == "swat_unleashed":
         match style:
             case "dynamic":
@@ -759,14 +774,15 @@ class BreachAndClear(CompoundRule):
     spec_grenade = "[(throw | deploy | use)] <grenade> [grenade]"
     spec_clear = "([then] breach and clear | (then | and) clear | [(then | and)] clear it | [then] move in and clear [it])"
 
-    spec_style_end = " [<style_end>]" if MENU_LAYOUT == "swat_unleashed" else ""
+    spec_style_end = " [<style_end>] [<throw>]" if MENU_LAYOUT == "swat_unleashed" else ""
     spec = f"{spec_start} {spec_tool} ({spec_grenade} {spec_clear} | {spec_clear} {spec_grenade}){spec_style_end}"
     extras = [
         Optional(Choice("color_choice", map_colors), "color", "current"),
         Optional(Choice("hold_choice", map_hold), "hold", "go"),
         Choice("tool", map_door_breach_tools),
         Optional(Choice("grenade_choice", map_door_grenades), "grenade", "none"),
-    ] + ([Choice("style", map_clear_styles), Choice("style_end", map_clear_styles)]
+    ] + ([Choice("style", map_clear_styles), Choice("style_end", map_clear_styles),
+          Choice("throw", map_throw_positions)]
          if MENU_LAYOUT == "swat_unleashed" else []) + extras_door_choice
     defaults = {
         "color": "current",
@@ -775,6 +791,7 @@ class BreachAndClear(CompoundRule):
         "grenade": "none",
         "style": "dynamic",
         "door_choice": "none",
+        "throw": "center",
     }
 
     def _process_recognition(self, node, extras):
@@ -784,8 +801,10 @@ class BreachAndClear(CompoundRule):
         grenade = extras["grenade"]
         style = extras.get("style_end", extras["style"]) # style may be said first or last
         door_choice = extras["door_choice"]
-        print(f"{color} team {hold} {style} {tool} the door {grenade} breach and clear" + door_choice_note(door_choice))
-        cmd_breach_and_clear(color, hold, tool, grenade, style, door_choice).execute()
+        throw = extras["throw"]
+        throw_note = f" throw {throw}" if MENU_LAYOUT == "swat_unleashed" and grenade != "none" else ""
+        print(f"{color} team {hold} {style} {tool} the door {grenade}{throw_note} breach and clear" + door_choice_note(door_choice))
+        cmd_breach_and_clear(color, hold, tool, grenade, style, door_choice, throw).execute()
 
 # ------------------------------------------------------------------
 

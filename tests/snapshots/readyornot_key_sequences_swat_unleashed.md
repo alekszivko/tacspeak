@@ -53,135 +53,137 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='none', style='dynamic' | mouse:middle 2 2 1 1 |  |
 | `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='none', style='deliberate' | mouse:middle 2 2 1 2 |  |
 | `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='none', style='strong wall' | mouse:middle 2 2 1 3 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='flashbang', style='dynamic' | mouse:middle 2 2 2 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='flashbang', style='deliberate' | mouse:middle 2 2 2 2 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='flashbang', style='strong wall' | mouse:middle 2 2 2 3 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='stinger', style='dynamic' | mouse:middle 2 2 3 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='stinger', style='deliberate' | mouse:middle 2 2 3 2 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='stinger', style='strong wall' | mouse:middle 2 2 3 3 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='gas', style='dynamic' | mouse:middle 2 2 4 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='gas', style='deliberate' | mouse:middle 2 2 4 2 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='gas', style='strong wall' | mouse:middle 2 2 4 3 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='ninebang', style='dynamic' | mouse:middle 2 2 5 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='ninebang', style='deliberate' | mouse:middle 2 2 5 2 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='ninebang', style='strong wall' | mouse:middle 2 2 5 3 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='launcher', style='dynamic' | mouse:middle 2 2 6 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='launcher', style='deliberate' | mouse:middle 2 2 6 2 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='launcher', style='strong wall' | mouse:middle 2 2 6 3 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='leader', style='dynamic' | mouse:middle 2 2 7 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='leader', style='deliberate' | mouse:middle 2 2 7 2 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='leader', style='strong wall' | mouse:middle 2 2 7 3 |  |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='flashbang', style='dynamic' | mouse:middle 2 2 2 1 1 |  |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='flashbang', style='deliberate' | mouse:middle 2 2 2 1 2 |  |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='flashbang', style='strong wall' | mouse:middle 2 2 2 1 3 |  |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='stinger', style='dynamic' | mouse:middle 2 2 3 1 1 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='stinger', style='deliberate' | mouse:middle 2 2 3 1 2 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='stinger', style='strong wall' | mouse:middle 2 2 3 1 3 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='gas', style='dynamic' | mouse:middle 2 2 4 1 1 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='gas', style='deliberate' | mouse:middle 2 2 4 1 2 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='gas', style='strong wall' | mouse:middle 2 2 4 1 3 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='ninebang', style='dynamic' | mouse:middle 2 2 5 1 1 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='ninebang', style='deliberate' | mouse:middle 2 2 5 1 2 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='ninebang', style='strong wall' | mouse:middle 2 2 5 1 3 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='launcher', style='dynamic' | mouse:middle 2 2 6 1 1 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='launcher', style='deliberate' | mouse:middle 2 2 6 1 2 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='launcher', style='strong wall' | mouse:middle 2 2 6 1 3 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='leader', style='dynamic' | mouse:middle 2 2 7 1 1 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='leader', style='deliberate' | mouse:middle 2 2 7 1 2 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='leader', style='strong wall' | mouse:middle 2 2 7 1 3 | throw position step assumed (photographed for open with flashbang only) |
 | `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='none', style='dynamic' | mouse:middle 2 3 1 1 1 |  |
 | `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='none', style='deliberate' | mouse:middle 2 3 1 1 2 |  |
 | `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='none', style='strong wall' | mouse:middle 2 3 1 1 3 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='flashbang', style='dynamic' | mouse:middle 2 3 1 2 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='flashbang', style='deliberate' | mouse:middle 2 3 1 2 2 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='flashbang', style='strong wall' | mouse:middle 2 3 1 2 3 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='stinger', style='dynamic' | mouse:middle 2 3 1 3 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='stinger', style='deliberate' | mouse:middle 2 3 1 3 2 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='stinger', style='strong wall' | mouse:middle 2 3 1 3 3 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='gas', style='dynamic' | mouse:middle 2 3 1 4 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='gas', style='deliberate' | mouse:middle 2 3 1 4 2 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='gas', style='strong wall' | mouse:middle 2 3 1 4 3 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='ninebang', style='dynamic' | mouse:middle 2 3 1 5 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='ninebang', style='deliberate' | mouse:middle 2 3 1 5 2 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='ninebang', style='strong wall' | mouse:middle 2 3 1 5 3 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='launcher', style='dynamic' | mouse:middle 2 3 1 6 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='launcher', style='deliberate' | mouse:middle 2 3 1 6 2 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='launcher', style='strong wall' | mouse:middle 2 3 1 6 3 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='leader', style='dynamic' | mouse:middle 2 3 1 7 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='leader', style='deliberate' | mouse:middle 2 3 1 7 2 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='leader', style='strong wall' | mouse:middle 2 3 1 7 3 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='none', style='dynamic' | mouse:middle 2 3 2 1 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='none', style='deliberate' | mouse:middle 2 3 2 1 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='none', style='strong wall' | mouse:middle 2 3 2 1 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='flashbang', style='dynamic' | mouse:middle 2 3 2 2 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='flashbang', style='deliberate' | mouse:middle 2 3 2 2 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='flashbang', style='strong wall' | mouse:middle 2 3 2 2 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='stinger', style='dynamic' | mouse:middle 2 3 2 3 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='stinger', style='deliberate' | mouse:middle 2 3 2 3 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='stinger', style='strong wall' | mouse:middle 2 3 2 3 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='gas', style='dynamic' | mouse:middle 2 3 2 4 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='gas', style='deliberate' | mouse:middle 2 3 2 4 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='gas', style='strong wall' | mouse:middle 2 3 2 4 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='ninebang', style='dynamic' | mouse:middle 2 3 2 5 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='ninebang', style='deliberate' | mouse:middle 2 3 2 5 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='ninebang', style='strong wall' | mouse:middle 2 3 2 5 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='launcher', style='dynamic' | mouse:middle 2 3 2 6 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='launcher', style='deliberate' | mouse:middle 2 3 2 6 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='launcher', style='strong wall' | mouse:middle 2 3 2 6 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='leader', style='dynamic' | mouse:middle 2 3 2 7 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='leader', style='deliberate' | mouse:middle 2 3 2 7 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='leader', style='strong wall' | mouse:middle 2 3 2 7 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='none', style='dynamic' | mouse:middle 2 3 3 1 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='none', style='deliberate' | mouse:middle 2 3 3 1 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='none', style='strong wall' | mouse:middle 2 3 3 1 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='flashbang', style='dynamic' | mouse:middle 2 3 3 2 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='flashbang', style='deliberate' | mouse:middle 2 3 3 2 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='flashbang', style='strong wall' | mouse:middle 2 3 3 2 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='stinger', style='dynamic' | mouse:middle 2 3 3 3 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='stinger', style='deliberate' | mouse:middle 2 3 3 3 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='stinger', style='strong wall' | mouse:middle 2 3 3 3 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='gas', style='dynamic' | mouse:middle 2 3 3 4 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='gas', style='deliberate' | mouse:middle 2 3 3 4 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='gas', style='strong wall' | mouse:middle 2 3 3 4 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='ninebang', style='dynamic' | mouse:middle 2 3 3 5 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='ninebang', style='deliberate' | mouse:middle 2 3 3 5 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='ninebang', style='strong wall' | mouse:middle 2 3 3 5 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='launcher', style='dynamic' | mouse:middle 2 3 3 6 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='launcher', style='deliberate' | mouse:middle 2 3 3 6 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='launcher', style='strong wall' | mouse:middle 2 3 3 6 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='leader', style='dynamic' | mouse:middle 2 3 3 7 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='leader', style='deliberate' | mouse:middle 2 3 3 7 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='leader', style='strong wall' | mouse:middle 2 3 3 7 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='none', style='dynamic' | mouse:middle 2 3 4 1 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='none', style='deliberate' | mouse:middle 2 3 4 1 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='none', style='strong wall' | mouse:middle 2 3 4 1 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='flashbang', style='dynamic' | mouse:middle 2 3 4 2 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='flashbang', style='deliberate' | mouse:middle 2 3 4 2 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='flashbang', style='strong wall' | mouse:middle 2 3 4 2 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='stinger', style='dynamic' | mouse:middle 2 3 4 3 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='stinger', style='deliberate' | mouse:middle 2 3 4 3 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='stinger', style='strong wall' | mouse:middle 2 3 4 3 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='gas', style='dynamic' | mouse:middle 2 3 4 4 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='gas', style='deliberate' | mouse:middle 2 3 4 4 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='gas', style='strong wall' | mouse:middle 2 3 4 4 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='ninebang', style='dynamic' | mouse:middle 2 3 4 5 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='ninebang', style='deliberate' | mouse:middle 2 3 4 5 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='ninebang', style='strong wall' | mouse:middle 2 3 4 5 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='launcher', style='dynamic' | mouse:middle 2 3 4 6 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='launcher', style='deliberate' | mouse:middle 2 3 4 6 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='launcher', style='strong wall' | mouse:middle 2 3 4 6 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='leader', style='dynamic' | mouse:middle 2 3 4 7 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='leader', style='deliberate' | mouse:middle 2 3 4 7 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='leader', style='strong wall' | mouse:middle 2 3 4 7 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='none', style='dynamic' | mouse:middle 2 3 5 1 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='none', style='deliberate' | mouse:middle 2 3 5 1 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='none', style='strong wall' | mouse:middle 2 3 5 1 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='flashbang', style='dynamic' | mouse:middle 2 3 5 2 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='flashbang', style='deliberate' | mouse:middle 2 3 5 2 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='flashbang', style='strong wall' | mouse:middle 2 3 5 2 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='stinger', style='dynamic' | mouse:middle 2 3 5 3 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='stinger', style='deliberate' | mouse:middle 2 3 5 3 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='stinger', style='strong wall' | mouse:middle 2 3 5 3 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='gas', style='dynamic' | mouse:middle 2 3 5 4 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='gas', style='deliberate' | mouse:middle 2 3 5 4 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='gas', style='strong wall' | mouse:middle 2 3 5 4 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='ninebang', style='dynamic' | mouse:middle 2 3 5 5 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='ninebang', style='deliberate' | mouse:middle 2 3 5 5 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='ninebang', style='strong wall' | mouse:middle 2 3 5 5 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='launcher', style='dynamic' | mouse:middle 2 3 5 6 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='launcher', style='deliberate' | mouse:middle 2 3 5 6 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='launcher', style='strong wall' | mouse:middle 2 3 5 6 3 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='leader', style='dynamic' | mouse:middle 2 3 5 7 1 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='leader', style='deliberate' | mouse:middle 2 3 5 7 2 | grenade and style steps assumed (photographed for kick only) |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='leader', style='strong wall' | mouse:middle 2 3 5 7 3 | grenade and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='flashbang', style='dynamic' | mouse:middle 2 3 1 2 1 1 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='flashbang', style='deliberate' | mouse:middle 2 3 1 2 1 2 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='flashbang', style='strong wall' | mouse:middle 2 3 1 2 1 3 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='stinger', style='dynamic' | mouse:middle 2 3 1 3 1 1 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='stinger', style='deliberate' | mouse:middle 2 3 1 3 1 2 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='stinger', style='strong wall' | mouse:middle 2 3 1 3 1 3 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='gas', style='dynamic' | mouse:middle 2 3 1 4 1 1 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='gas', style='deliberate' | mouse:middle 2 3 1 4 1 2 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='gas', style='strong wall' | mouse:middle 2 3 1 4 1 3 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='ninebang', style='dynamic' | mouse:middle 2 3 1 5 1 1 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='ninebang', style='deliberate' | mouse:middle 2 3 1 5 1 2 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='ninebang', style='strong wall' | mouse:middle 2 3 1 5 1 3 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='launcher', style='dynamic' | mouse:middle 2 3 1 6 1 1 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='launcher', style='deliberate' | mouse:middle 2 3 1 6 1 2 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='launcher', style='strong wall' | mouse:middle 2 3 1 6 1 3 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='leader', style='dynamic' | mouse:middle 2 3 1 7 1 1 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='leader', style='deliberate' | mouse:middle 2 3 1 7 1 2 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='leader', style='strong wall' | mouse:middle 2 3 1 7 1 3 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='none', style='dynamic' | mouse:middle 2 3 2 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='none', style='deliberate' | mouse:middle 2 3 2 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='none', style='strong wall' | mouse:middle 2 3 2 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='flashbang', style='dynamic' | mouse:middle 2 3 2 2 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='flashbang', style='deliberate' | mouse:middle 2 3 2 2 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='flashbang', style='strong wall' | mouse:middle 2 3 2 2 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='stinger', style='dynamic' | mouse:middle 2 3 2 3 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='stinger', style='deliberate' | mouse:middle 2 3 2 3 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='stinger', style='strong wall' | mouse:middle 2 3 2 3 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='gas', style='dynamic' | mouse:middle 2 3 2 4 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='gas', style='deliberate' | mouse:middle 2 3 2 4 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='gas', style='strong wall' | mouse:middle 2 3 2 4 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='ninebang', style='dynamic' | mouse:middle 2 3 2 5 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='ninebang', style='deliberate' | mouse:middle 2 3 2 5 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='ninebang', style='strong wall' | mouse:middle 2 3 2 5 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='launcher', style='dynamic' | mouse:middle 2 3 2 6 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='launcher', style='deliberate' | mouse:middle 2 3 2 6 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='launcher', style='strong wall' | mouse:middle 2 3 2 6 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='leader', style='dynamic' | mouse:middle 2 3 2 7 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='leader', style='deliberate' | mouse:middle 2 3 2 7 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='shotgun', grenade='leader', style='strong wall' | mouse:middle 2 3 2 7 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='none', style='dynamic' | mouse:middle 2 3 3 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='none', style='deliberate' | mouse:middle 2 3 3 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='none', style='strong wall' | mouse:middle 2 3 3 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='flashbang', style='dynamic' | mouse:middle 2 3 3 2 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='flashbang', style='deliberate' | mouse:middle 2 3 3 2 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='flashbang', style='strong wall' | mouse:middle 2 3 3 2 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='stinger', style='dynamic' | mouse:middle 2 3 3 3 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='stinger', style='deliberate' | mouse:middle 2 3 3 3 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='stinger', style='strong wall' | mouse:middle 2 3 3 3 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='gas', style='dynamic' | mouse:middle 2 3 3 4 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='gas', style='deliberate' | mouse:middle 2 3 3 4 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='gas', style='strong wall' | mouse:middle 2 3 3 4 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='ninebang', style='dynamic' | mouse:middle 2 3 3 5 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='ninebang', style='deliberate' | mouse:middle 2 3 3 5 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='ninebang', style='strong wall' | mouse:middle 2 3 3 5 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='launcher', style='dynamic' | mouse:middle 2 3 3 6 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='launcher', style='deliberate' | mouse:middle 2 3 3 6 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='launcher', style='strong wall' | mouse:middle 2 3 3 6 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='leader', style='dynamic' | mouse:middle 2 3 3 7 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='leader', style='deliberate' | mouse:middle 2 3 3 7 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='c2', grenade='leader', style='strong wall' | mouse:middle 2 3 3 7 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='none', style='dynamic' | mouse:middle 2 3 4 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='none', style='deliberate' | mouse:middle 2 3 4 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='none', style='strong wall' | mouse:middle 2 3 4 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='flashbang', style='dynamic' | mouse:middle 2 3 4 2 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='flashbang', style='deliberate' | mouse:middle 2 3 4 2 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='flashbang', style='strong wall' | mouse:middle 2 3 4 2 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='stinger', style='dynamic' | mouse:middle 2 3 4 3 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='stinger', style='deliberate' | mouse:middle 2 3 4 3 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='stinger', style='strong wall' | mouse:middle 2 3 4 3 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='gas', style='dynamic' | mouse:middle 2 3 4 4 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='gas', style='deliberate' | mouse:middle 2 3 4 4 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='gas', style='strong wall' | mouse:middle 2 3 4 4 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='ninebang', style='dynamic' | mouse:middle 2 3 4 5 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='ninebang', style='deliberate' | mouse:middle 2 3 4 5 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='ninebang', style='strong wall' | mouse:middle 2 3 4 5 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='launcher', style='dynamic' | mouse:middle 2 3 4 6 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='launcher', style='deliberate' | mouse:middle 2 3 4 6 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='launcher', style='strong wall' | mouse:middle 2 3 4 6 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='leader', style='dynamic' | mouse:middle 2 3 4 7 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='leader', style='deliberate' | mouse:middle 2 3 4 7 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='ram', grenade='leader', style='strong wall' | mouse:middle 2 3 4 7 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='none', style='dynamic' | mouse:middle 2 3 5 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='none', style='deliberate' | mouse:middle 2 3 5 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='none', style='strong wall' | mouse:middle 2 3 5 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='flashbang', style='dynamic' | mouse:middle 2 3 5 2 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='flashbang', style='deliberate' | mouse:middle 2 3 5 2 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='flashbang', style='strong wall' | mouse:middle 2 3 5 2 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='stinger', style='dynamic' | mouse:middle 2 3 5 3 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='stinger', style='deliberate' | mouse:middle 2 3 5 3 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='stinger', style='strong wall' | mouse:middle 2 3 5 3 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='gas', style='dynamic' | mouse:middle 2 3 5 4 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='gas', style='deliberate' | mouse:middle 2 3 5 4 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='gas', style='strong wall' | mouse:middle 2 3 5 4 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='ninebang', style='dynamic' | mouse:middle 2 3 5 5 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='ninebang', style='deliberate' | mouse:middle 2 3 5 5 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='ninebang', style='strong wall' | mouse:middle 2 3 5 5 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='launcher', style='dynamic' | mouse:middle 2 3 5 6 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='launcher', style='deliberate' | mouse:middle 2 3 5 6 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='launcher', style='strong wall' | mouse:middle 2 3 5 6 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='leader', style='dynamic' | mouse:middle 2 3 5 7 1 1 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='leader', style='deliberate' | mouse:middle 2 3 5 7 1 2 | grenade, throw and style steps assumed (photographed for kick only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='leader', grenade='leader', style='strong wall' | mouse:middle 2 3 5 7 1 3 | grenade, throw and style steps assumed (photographed for kick only) |
 | `cmd_door_options` | color='current', hold='go', door_option='close', trapped='not trapped', door_choice='this' | mouse:middle 2 1 8 |  |
 | `cmd_stack_up` | color='current', hold='go', side='left', door_choice='this' | mouse:middle 2 1 1 2 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='flashbang', door_choice='this' | mouse:middle 2 1 3 1 2 1 |  |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='flashbang', door_choice='this' | mouse:middle 2 1 3 1 2 1 1 | throw position step assumed (photographed for open with flashbang only) |
 | `cmd_door_options` | color='current', hold='go', door_option='close', trapped='not trapped', door_choice='other' | mouse:middle 2 2 8 |  |
 | `cmd_stack_up` | color='current', hold='go', side='left', door_choice='other' | mouse:middle 2 2 1 2 1 |  |
-| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='flashbang', door_choice='other' | mouse:middle 2 2 3 1 2 1 |  |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='kick', grenade='flashbang', door_choice='other' | mouse:middle 2 2 3 1 2 1 1 | throw position step assumed (photographed for open with flashbang only) |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='flashbang', style='deliberate', throw='left' | mouse:middle 2 2 2 2 2 |  |
+| `cmd_breach_and_clear` | color='current', hold='go', tool='open', grenade='flashbang', style='deliberate', throw='right' | mouse:middle 2 2 2 3 2 |  |
 | `cmd_pick_lock` | color='current', hold='go' | NOT MAPPED |  |
 | `cmd_ground_options` | color='current', hold='go', ground_option='move' | mouse:middle 1 1 |  |
 | `cmd_ground_options` | color='current', hold='go', ground_option='cover' | NOT MAPPED |  |

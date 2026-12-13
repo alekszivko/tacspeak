@@ -139,6 +139,20 @@ Recorded for Split and Left. Right and Auto were not photographed.
 | Clear With Leader | 7 |
 | Back | Tab |
 
+## Context Orders / Open / Clear With Flashbang
+
+After a grenade is chosen (photographed for Clear With Flashbang), the mod
+asks where to throw it, before Select To Execute. With Clear (no grenade)
+it goes straight to Select To Execute.
+
+| Entry | Key |
+|---|---|
+| Center | 1 |
+| Left | 2 |
+| Right | 3 |
+| Depth: Shallow (switch) | 4 |
+| Back | Tab |
+
 ## Context Orders / Open / Select To Execute
 
 | Entry | Key |
@@ -286,6 +300,7 @@ key; pressing the command menu key afterwards closes it again.
 - Top level while looking at a person
 - Context Orders on a locked door, and on an open trapped door
 - Context Orders / Move (open door)
+- Throw position menu for grenades other than the flashbang, and after Breach
 - Exactly when Context Orders shows the Door / Other Door chooser
 - Single officer / Cover / Persistent Cover
 - Whether the team's Temporary and Persistent Cover also open a sub-menu

@@ -135,6 +135,8 @@ def build_cases(m):
             add("cmd_door_options", **base, door_option="close", trapped="not trapped", door_choice=choice)
             add("cmd_stack_up", **base, side="left", door_choice=choice)
             add("cmd_breach_and_clear", **base, tool="kick", grenade="flashbang", door_choice=choice)
+        for throw in [t for t in unique(m.map_throw_positions.values()) if t != "center"]:  # center is the default
+            add("cmd_breach_and_clear", **base, tool="open", grenade="flashbang", style="deliberate", throw=throw)
     add("cmd_pick_lock", **base)
     for option in unique(m.map_ground_options.values()):
         add("cmd_ground_options", **base, ground_option=option)
@@ -173,7 +175,10 @@ def assumption_note(m, name, kwargs):
     if name == "cmd_stack_up" and kwargs["side"] in ("right", "auto"):
         return "stance step assumed (photographed for split and left only)"
     if name == "cmd_breach_and_clear" and kwargs["tool"] not in ("open", "kick"):
-        return "grenade and style steps assumed (photographed for kick only)"
+        return "grenade, throw and style steps assumed (photographed for kick only)"
+    if name == "cmd_breach_and_clear" and kwargs["grenade"] != "none" and (
+            kwargs["tool"] != "open" or kwargs["grenade"] != "flashbang"):
+        return "throw position step assumed (photographed for open with flashbang only)"
     return None
 
 
@@ -221,7 +226,7 @@ def render_table(m):
         assumption = assumption_note(m, name, kwargs)
         if assumption:
             notes.append(assumption)
-        others = [{k: v for k, v in other.items() if kwargs[k] != v}
+        others = [{k: v for k, v in other.items() if kwargs.get(k) != v}
                   for other in same[(name, tuple(keys))] if other != kwargs]
         if others and keys != [NOT_MAPPED]:
             notes.append("same keys as " + "; ".join(format_args(o) for o in others))
@@ -361,7 +366,7 @@ def test_every_spec_extra_has_a_default_or_is_required(readyornot):
     """Extras read with extras[...] in _process_recognition must be spoken or have a default."""
     for name in ("StackUp", "BreachAndClear"):
         rule_class = getattr(readyornot, name)
-        for key in ("stance",) if name == "StackUp" else ("style",):
+        for key in ("stance",) if name == "StackUp" else ("style", "throw"):
             assert key in rule_class.defaults, (name, key)
     for name in ("DoorOptions", "WedgeIt", "RemoveTheWedge", "UseTheWand", "StackUp", "BreachAndClear"):
         assert "door_choice" in getattr(readyornot, name).defaults, name
