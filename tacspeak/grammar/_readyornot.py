@@ -442,8 +442,10 @@ def cmd_door_options(color, hold, door_option, trapped, door_choice="none"):
     Press & release command keys for team to mirror under, wedge, cover, open, 
     # close the door (on execution)
     """
-    if MENU_LAYOUT == "swat_unleashed" and (door_option not in ("mirror", "wedge", "cover", "open", "close")
-                                            or trapped == "trapped"):
+    # trapped door: Disarm Trap is 6 and the entries after it move down by one, as in the game
+    # without mods; closing a trapped door is not recorded
+    if MENU_LAYOUT == "swat_unleashed" and (door_option not in ("mirror", "disarm", "wedge", "cover", "open", "close")
+                                            or (trapped == "trapped" and door_option == "close")):
         return action_not_mapped(f"{door_option} {trapped} door")
     actions = cmd_select_team(color)
     # start hold for command

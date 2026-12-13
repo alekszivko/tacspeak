@@ -71,6 +71,24 @@ On an open, unlocked, untrapped door, entry 2 is Move… ▸ instead of Open…,
 and entry 8 is Close Door instead of Open Door. All other entries and keys
 stayed the same. The Move… sub-menu was not photographed.
 
+## Context Orders on a trapped door
+
+Seen with blue team at a closed, trapped door. Disarm Trap is added at 6
+and the entries after it move down by one.
+
+| Entry | Key |
+|---|---|
+| Stack Up ▸ | 1 |
+| Open… ▸ | 2 |
+| Breach… ▸ | 3 |
+| Scan… ▸ | 4 |
+| Mirror Under Door | 5 |
+| Disarm Trap | 6 |
+| Wedge Door | 7 |
+| Cover | 8 |
+| Open Door | 9 |
+| Back | Tab |
+
 ## Context Orders with two doors in view
 
 Seen with red team, an open doorway in front and a second open door
@@ -266,7 +284,7 @@ key; pressing the command menu key afterwards closes it again.
 - Context Orders / Scan
 - Deploy
 - Top level while looking at a person
-- Context Orders on a trapped or locked door
+- Context Orders on a locked door, and on an open trapped door
 - Context Orders / Move (open door)
 - Exactly when Context Orders shows the Door / Other Door chooser
 - Single officer / Cover / Persistent Cover

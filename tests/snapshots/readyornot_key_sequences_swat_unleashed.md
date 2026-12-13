@@ -24,17 +24,17 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_select_team` | color='red' | f7 |  |
 | `cmd_execute_or_cancel_held_order` | color='current', execute_or_cancel='execute' | NOT MAPPED |  |
 | `cmd_execute_or_cancel_held_order` | color='current', execute_or_cancel='cancel' | NOT MAPPED |  |
-| `cmd_door_options` | color='current', hold='go', door_option='mirror', trapped='not trapped' | mouse:middle 2 5 |  |
-| `cmd_door_options` | color='current', hold='go', door_option='mirror', trapped='trapped' | NOT MAPPED |  |
-| `cmd_door_options` | color='current', hold='go', door_option='disarm', trapped='not trapped' | NOT MAPPED |  |
-| `cmd_door_options` | color='current', hold='go', door_option='disarm', trapped='trapped' | NOT MAPPED |  |
-| `cmd_door_options` | color='current', hold='go', door_option='wedge', trapped='not trapped' | mouse:middle 2 6 |  |
-| `cmd_door_options` | color='current', hold='go', door_option='wedge', trapped='trapped' | NOT MAPPED |  |
-| `cmd_door_options` | color='current', hold='go', door_option='cover', trapped='not trapped' | mouse:middle 2 7 |  |
-| `cmd_door_options` | color='current', hold='go', door_option='cover', trapped='trapped' | NOT MAPPED |  |
-| `cmd_door_options` | color='current', hold='go', door_option='open', trapped='not trapped' | mouse:middle 2 8 | same keys as door_option='close' |
-| `cmd_door_options` | color='current', hold='go', door_option='open', trapped='trapped' | NOT MAPPED |  |
-| `cmd_door_options` | color='current', hold='go', door_option='close', trapped='not trapped' | mouse:middle 2 8 | same keys as door_option='open' |
+| `cmd_door_options` | color='current', hold='go', door_option='mirror', trapped='not trapped' | mouse:middle 2 5 | same keys as trapped='trapped' |
+| `cmd_door_options` | color='current', hold='go', door_option='mirror', trapped='trapped' | mouse:middle 2 5 | same keys as trapped='not trapped' |
+| `cmd_door_options` | color='current', hold='go', door_option='disarm', trapped='not trapped' | mouse:middle 2 6 | same keys as trapped='trapped'; door_option='wedge' |
+| `cmd_door_options` | color='current', hold='go', door_option='disarm', trapped='trapped' | mouse:middle 2 6 | same keys as trapped='not trapped'; door_option='wedge', trapped='not trapped' |
+| `cmd_door_options` | color='current', hold='go', door_option='wedge', trapped='not trapped' | mouse:middle 2 6 | same keys as door_option='disarm'; door_option='disarm', trapped='trapped' |
+| `cmd_door_options` | color='current', hold='go', door_option='wedge', trapped='trapped' | mouse:middle 2 7 | same keys as door_option='cover', trapped='not trapped' |
+| `cmd_door_options` | color='current', hold='go', door_option='cover', trapped='not trapped' | mouse:middle 2 7 | same keys as door_option='wedge', trapped='trapped' |
+| `cmd_door_options` | color='current', hold='go', door_option='cover', trapped='trapped' | mouse:middle 2 8 | same keys as door_option='open', trapped='not trapped'; door_option='close', trapped='not trapped' |
+| `cmd_door_options` | color='current', hold='go', door_option='open', trapped='not trapped' | mouse:middle 2 8 | same keys as door_option='cover', trapped='trapped'; door_option='close' |
+| `cmd_door_options` | color='current', hold='go', door_option='open', trapped='trapped' | mouse:middle 2 9 |  |
+| `cmd_door_options` | color='current', hold='go', door_option='close', trapped='not trapped' | mouse:middle 2 8 | same keys as door_option='cover', trapped='trapped'; door_option='open' |
 | `cmd_door_options` | color='current', hold='go', door_option='close', trapped='trapped' | NOT MAPPED |  |
 | `cmd_door_options` | color='current', hold='go', door_option='pie', trapped='not trapped' | NOT MAPPED |  |
 | `cmd_door_options` | color='current', hold='go', door_option='pie', trapped='trapped' | NOT MAPPED |  |
