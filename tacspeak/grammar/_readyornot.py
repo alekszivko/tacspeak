@@ -68,6 +68,9 @@ DEBUG_NOCMD_PRINT_ONLY = DEBUG_MODE
 # the minimum time between keys state changes (e.g. pressed then released),
 # it's to make sure key presses are registered in-game
 min_delay = 3.3  # 100/(30 fps) = 3.3 (/100 seconds between frames)
+# wait after a "<modifier>+<key>" binding (e.g. selecting an officer) before the next key,
+# so the game has switched before the command menu opens
+modifier_key_delay = 20
 
 # map of action to in-game key bindings
 # https://dragonfly.readthedocs.io/en/latest/actions.html#key-names
@@ -119,7 +122,8 @@ else:
         # dragonfly cannot combine a modifier with :down/:up, so hold it explicitly
         if "+" in v:
             modifier, key = v.split("+", 1)
-            return f'{modifier}:down, {key}:down/{min_delay}, {key}:up, {modifier}:up'
+            return (f'{modifier}:down/{min_delay}, {key}:down/{min_delay}, '
+                    f'{key}:up/{min_delay}, {modifier}:up/{modifier_key_delay}')
         return f'{v}:down/{min_delay}, {v}:up'
 
     map_ingame_key_bindings = {k: Mouse(f'{v.replace("mouse_", "")}:down/{min_delay}, {v.replace("mouse_", "")}:up') if "mouse_" in v
