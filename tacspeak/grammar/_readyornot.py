@@ -1012,9 +1012,9 @@ def cmd_use_deployable(color, hold, deployable):
     """
     Press & release command keys for the team to use deployable (on execution) 
     - assumes player is not looking at person or door
+    - SWAT Unleashed: Deploy is 5 there too; its sub-menu is taken from the game without mods,
+      not photographed yet
     """
-    if MENU_LAYOUT == "swat_unleashed":
-        return action_not_mapped("deploy")
     actions = cmd_select_team(color)
     # start hold for command
     if hold == "hold":

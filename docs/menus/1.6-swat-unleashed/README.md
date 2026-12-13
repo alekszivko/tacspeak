@@ -304,12 +304,20 @@ the right shows "[QUEUED] <order>" under each officer and, below it,
 the team key if a team is named. Cancelling a queued order is not
 recorded yet.
 
+## Deploy (not photographed)
+
+Deploy is entry 5 of the top level. Its sub-menu is not photographed yet;
+Tacspeak sends the keys of the game without mods: Flashbang 1, Stinger 2,
+Gas 3, Ninebang 4, Chemlight 5, Shield 6. If the mod asks where to throw
+(as it does after Open / Clear With Flashbang), that step is missing.
+
 ## Not recorded yet
+
 
 - Cancelling a queued order
 
 - Context Orders / Scan
-- Deploy
+- Deploy sub-menu (keys taken from the game without mods)
 - Top level while looking at a person
 - Context Orders on a locked door, and on an open trapped door
 - Context Orders / Move (open door)

@@ -199,12 +199,12 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_fallin` | color='current', hold='go', formation='double' | mouse:middle 1 3 |  |
 | `cmd_fallin` | color='current', hold='go', formation='diamond' | mouse:middle 1 4 |  |
 | `cmd_fallin` | color='current', hold='go', formation='wedge' | mouse:middle 1 5 |  |
-| `cmd_use_deployable` | color='current', hold='go', deployable='flashbang' | NOT MAPPED |  |
-| `cmd_use_deployable` | color='current', hold='go', deployable='stinger' | NOT MAPPED |  |
-| `cmd_use_deployable` | color='current', hold='go', deployable='gas' | NOT MAPPED |  |
-| `cmd_use_deployable` | color='current', hold='go', deployable='ninebang' | NOT MAPPED |  |
-| `cmd_use_deployable` | color='current', hold='go', deployable='chemlight' | NOT MAPPED |  |
-| `cmd_use_deployable` | color='current', hold='go', deployable='shield' | NOT MAPPED |  |
+| `cmd_use_deployable` | color='current', hold='go', deployable='flashbang' | mouse:middle 5 1 | Deploy sub-menu taken from the game without mods (not photographed) |
+| `cmd_use_deployable` | color='current', hold='go', deployable='stinger' | mouse:middle 5 2 | Deploy sub-menu taken from the game without mods (not photographed) |
+| `cmd_use_deployable` | color='current', hold='go', deployable='gas' | mouse:middle 5 3 | Deploy sub-menu taken from the game without mods (not photographed) |
+| `cmd_use_deployable` | color='current', hold='go', deployable='ninebang' | mouse:middle 5 4 | Deploy sub-menu taken from the game without mods (not photographed) |
+| `cmd_use_deployable` | color='current', hold='go', deployable='chemlight' | mouse:middle 5 5 | Deploy sub-menu taken from the game without mods (not photographed) |
+| `cmd_use_deployable` | color='current', hold='go', deployable='shield' | mouse:middle 5 6 | Deploy sub-menu taken from the game without mods (not photographed) |
 | `cmd_npc_player_interact` | interaction='move here' | NOT MAPPED |  |
 | `cmd_npc_player_interact` | interaction='move my position' | NOT MAPPED |  |
 | `cmd_npc_player_interact` | interaction='move stop' | NOT MAPPED |  |
