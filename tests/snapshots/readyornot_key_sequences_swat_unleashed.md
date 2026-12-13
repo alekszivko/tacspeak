@@ -22,7 +22,7 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_select_team` | color='gold' | f5 |  |
 | `cmd_select_team` | color='blue' | f6 |  |
 | `cmd_select_team` | color='red' | f7 |  |
-| `cmd_execute_or_cancel_held_order` | color='current', execute_or_cancel='execute' | NOT MAPPED |  |
+| `cmd_execute_or_cancel_held_order` | color='current', execute_or_cancel='execute' | z |  |
 | `cmd_execute_or_cancel_held_order` | color='current', execute_or_cancel='cancel' | NOT MAPPED |  |
 | `cmd_door_options` | color='current', hold='go', door_option='mirror', trapped='not trapped' | mouse:middle 2 5 | same keys as trapped='trapped' |
 | `cmd_door_options` | color='current', hold='go', door_option='mirror', trapped='trapped' | mouse:middle 2 5 | same keys as trapped='not trapped' |

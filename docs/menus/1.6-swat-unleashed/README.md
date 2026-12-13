@@ -296,7 +296,17 @@ as the mod's default key bindings; not photographed. Selecting an officer
 this way opens their menu (see Single officer) without the command menu
 key; pressing the command menu key afterwards closes it again.
 
+## Queued order
+
+While an order is queued (given with `Left Shift` held), the team list on
+the right shows "[QUEUED] <order>" under each officer and, below it,
+"[Z] Execute". Tacspeak sends Z for "go", "go go go" and "execute", after
+the team key if a team is named. Cancelling a queued order is not
+recorded yet.
+
 ## Not recorded yet
+
+- Cancelling a queued order
 
 - Context Orders / Scan
 - Deploy

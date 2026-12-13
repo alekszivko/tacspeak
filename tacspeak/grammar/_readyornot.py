@@ -391,7 +391,10 @@ def cmd_execute_or_cancel_held_order(color, execute_or_cancel):
     Press & release command keys for team to execute held order
     """
     if MENU_LAYOUT == "swat_unleashed":
-        return action_not_mapped("execute or cancel held order")
+        # SWAT Unleashed shows "[Z] Execute" while an order is queued; cancel isn't recorded yet
+        if execute_or_cancel != "execute":
+            return action_not_mapped("cancel held order")
+        return cmd_select_team(color) + map_ingame_key_bindings["cmd_default"]
     actions = cmd_select_team(color)
     actions += map_ingame_key_bindings["cmd_menu"]
     match execute_or_cancel:
