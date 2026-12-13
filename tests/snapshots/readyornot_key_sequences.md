@@ -111,24 +111,24 @@ reach the intended menu entries in the game.
 | `cmd_npc_team_deploy` | color='current', deployable='pepperball' | mouse:middle 3 3 |  |
 | `cmd_npc_team_deploy` | color='current', deployable='beanbag' | mouse:middle 3 4 |  |
 | `cmd_npc_team_deploy` | color='current', deployable='melee' | mouse:middle 3 5 |  |
-| `cmd_select_team_member` | team_member='alpha' | f13 | rule not added to grammar |
-| `cmd_select_team_member` | team_member='bravo' | f14 | rule not added to grammar |
-| `cmd_select_team_member` | team_member='charlie' | f15 | rule not added to grammar |
-| `cmd_select_team_member` | team_member='delta' | f16 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='' | f13 mouse:middle 1 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='here' | f13 mouse:middle 1 1 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='here then back' | f13 mouse:middle 1 2 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='' | f13 mouse:middle 2 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='here' | f13 mouse:middle 2 1 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='my position' | f13 mouse:middle 2 2 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='door' | f13 mouse:middle 2 3 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='target' | f13 mouse:middle 2 4 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='unfocus' | f13 mouse:middle 2 5 | rule not added to grammar / same keys as option='unfocus', additional_option='' |
-| `cmd_team_member_options` | team_member='alpha', option='unfocus', additional_option='' | f13 mouse:middle 2 5 | rule not added to grammar / same keys as option='focus', additional_option='unfocus' |
-| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='' | f13 mouse:middle 3 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='alpha' | f13 mouse:middle 3 1 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='bravo' | f13 mouse:middle 3 2 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='charlie' | f13 mouse:middle 3 3 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='delta' | f13 mouse:middle 3 4 | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='search', additional_option='' | f13 mouse:middle 4 | rule not added to grammar |
+| `cmd_select_team_member` | team_member='alpha' | alt+1 |  |
+| `cmd_select_team_member` | team_member='bravo' | alt+2 |  |
+| `cmd_select_team_member` | team_member='charlie' | alt+3 |  |
+| `cmd_select_team_member` | team_member='delta' | alt+4 |  |
+| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='' | alt+1 mouse:middle 1 | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='here' | alt+1 mouse:middle 1 1 | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='here then back' | alt+1 mouse:middle 1 2 | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='' | alt+1 mouse:middle 2 | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='here' | alt+1 mouse:middle 2 1 | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='my position' | alt+1 mouse:middle 2 2 | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='door' | alt+1 mouse:middle 2 3 | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='target' | alt+1 mouse:middle 2 4 | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='unfocus' | alt+1 mouse:middle 2 5 | rule not added to grammar / same keys as option='unfocus', additional_option='' |
+| `cmd_team_member_options` | team_member='alpha', option='unfocus', additional_option='' | alt+1 mouse:middle 2 5 | rule not added to grammar / same keys as option='focus', additional_option='unfocus' |
+| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='' | alt+1 mouse:middle 3 | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='alpha' | alt+1 mouse:middle 3 1 | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='bravo' | alt+1 mouse:middle 3 2 | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='charlie' | alt+1 mouse:middle 3 3 | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='delta' | alt+1 mouse:middle 3 4 | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='search', additional_option='' | alt+1 mouse:middle 4 | rule not added to grammar |
 | `cmd_yell` |  | f | rule not added to grammar |

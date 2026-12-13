@@ -76,10 +76,11 @@ ingame_key_bindings = {
     "gold": "f5",
     "blue": "f6",
     "red": "f7",
-    "alpha": "f13",
-    "bravo": "f14",
-    "charlie": "f15",
-    "delta": "f16",
+    # "<modifier>+<key>" holds the modifier while the key is pressed
+    "alpha": "alt+1",
+    "bravo": "alt+2",
+    "charlie": "alt+3",
+    "delta": "alt+4",
     "cmd_1": "1",
     "cmd_2": "2",
     "cmd_3": "3",
@@ -106,8 +107,15 @@ if DEBUG_NOCMD_PRINT_ONLY:
                                else Function(debug_print_key, device='kb', key=v)
                                for k, v in ingame_key_bindings.items()}
 else:
+    def key_spec(v):
+        # dragonfly cannot combine a modifier with :down/:up, so hold it explicitly
+        if "+" in v:
+            modifier, key = v.split("+", 1)
+            return f'{modifier}:down, {key}:down/{min_delay}, {key}:up, {modifier}:up'
+        return f'{v}:down/{min_delay}, {v}:up'
+
     map_ingame_key_bindings = {k: Mouse(f'{v.replace("mouse_", "")}:down/{min_delay}, {v.replace("mouse_", "")}:up') if "mouse_" in v
-                               else Key(f'{v}:down/{min_delay}, {v}:up')
+                               else Key(key_spec(v))
                                for k, v in ingame_key_bindings.items()}
 
 # print key bindings
@@ -1288,7 +1296,7 @@ grammar.add_rule(NpcPlayerInteract())
 grammar.add_rule(NpcTeamRestrain())
 grammar.add_rule(NpcTeamDeploy())
 # grammar.add_rule(TeamMemberOptions()) # needs key bindings for alpha-delta in-game
-# grammar.add_rule(SelectTeamMember()) # needs key bindings for alpha-delta in-game
+grammar.add_rule(SelectTeamMember())
 
 # grammar_priority.add_rule(YellFreeze())
 if USE_NOISE_SINK:

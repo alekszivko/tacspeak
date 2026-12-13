@@ -39,7 +39,6 @@ UPDATE_SNAPSHOTS = os.environ.get("TACSPEAK_UPDATE_SNAPSHOTS") == "1"
 # cmd_* functions whose rules are not added to the grammar (commented out in
 # the module), so no spoken command reaches them today.
 NOT_ACTIVE = {
-    "cmd_select_team_member": "rule not added to grammar",
     "cmd_team_member_options": "rule not added to grammar",
     "cmd_yell": "rule not added to grammar",
 }
@@ -70,8 +69,11 @@ def key_tokens(module, action):
             spec = leaf.spec
             prefix = "mouse:" if isinstance(leaf, FakeMouse) else ""
             name = spec.split(":", 1)[0]
+            combo = re.fullmatch(r"(\w+):down, (\w+):down/" + re.escape(str(module.min_delay)) + r", \2:up, \1:up", spec)
             if spec == f"{name}:down/{module.min_delay}, {name}:up":
                 tokens.append(prefix + name)
+            elif combo:
+                tokens.append(prefix + combo.group(1) + "+" + combo.group(2))
             else:
                 tokens.append(prefix + spec)
         elif leaf is module.NULL_ACTION:

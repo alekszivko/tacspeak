@@ -212,10 +212,10 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_npc_team_deploy` | color='current', deployable='pepperball' | NOT MAPPED |  |
 | `cmd_npc_team_deploy` | color='current', deployable='beanbag' | NOT MAPPED |  |
 | `cmd_npc_team_deploy` | color='current', deployable='melee' | NOT MAPPED |  |
-| `cmd_select_team_member` | team_member='alpha' | f13 | rule not added to grammar |
-| `cmd_select_team_member` | team_member='bravo' | f14 | rule not added to grammar |
-| `cmd_select_team_member` | team_member='charlie' | f15 | rule not added to grammar |
-| `cmd_select_team_member` | team_member='delta' | f16 | rule not added to grammar |
+| `cmd_select_team_member` | team_member='alpha' | alt+1 |  |
+| `cmd_select_team_member` | team_member='bravo' | alt+2 |  |
+| `cmd_select_team_member` | team_member='charlie' | alt+3 |  |
+| `cmd_select_team_member` | team_member='delta' | alt+4 |  |
 | `cmd_team_member_options` | team_member='alpha', option='move', additional_option='' | NOT MAPPED | rule not added to grammar |
 | `cmd_team_member_options` | team_member='alpha', option='move', additional_option='here' | NOT MAPPED | rule not added to grammar |
 | `cmd_team_member_options` | team_member='alpha', option='move', additional_option='here then back' | NOT MAPPED | rule not added to grammar |
