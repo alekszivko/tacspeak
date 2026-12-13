@@ -76,11 +76,10 @@ ingame_key_bindings = {
     "gold": "f5",
     "blue": "f6",
     "red": "f7",
-    # "<modifier>+<key>" holds the modifier while the key is pressed
-    "alpha": "alt+1",
-    "bravo": "alt+2",
-    "charlie": "alt+3",
-    "delta": "alt+4",
+    "alpha": "f13",
+    "bravo": "f14",
+    "charlie": "f15",
+    "delta": "f16",
     "cmd_1": "1",
     "cmd_2": "2",
     "cmd_3": "3",
@@ -97,6 +96,15 @@ ingame_key_bindings = {
     "interact": "f",
     "yell": "f",
 }
+if MENU_LAYOUT == "swat_unleashed":
+    # SWAT Unleashed binds single officers to Alt+1 to Alt+4;
+    # "<modifier>+<key>" holds the modifier while the key is pressed
+    ingame_key_bindings.update({
+        "alpha": "alt+1",
+        "bravo": "alt+2",
+        "charlie": "alt+3",
+        "delta": "alt+4",
+    })
 
 def debug_print_key(device, key):
     print(f'({device}_{key})')
@@ -1296,7 +1304,9 @@ grammar.add_rule(NpcPlayerInteract())
 grammar.add_rule(NpcTeamRestrain())
 grammar.add_rule(NpcTeamDeploy())
 # grammar.add_rule(TeamMemberOptions()) # needs key bindings for alpha-delta in-game
-grammar.add_rule(SelectTeamMember())
+# grammar.add_rule(SelectTeamMember()) # needs key bindings for alpha-delta in-game
+if MENU_LAYOUT == "swat_unleashed":
+    grammar.add_rule(SelectTeamMember())
 
 # grammar_priority.add_rule(YellFreeze())
 if USE_NOISE_SINK:

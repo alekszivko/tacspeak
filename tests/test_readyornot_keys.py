@@ -39,6 +39,7 @@ UPDATE_SNAPSHOTS = os.environ.get("TACSPEAK_UPDATE_SNAPSHOTS") == "1"
 # cmd_* functions whose rules are not added to the grammar (commented out in
 # the module), so no spoken command reaches them today.
 NOT_ACTIVE = {
+    "cmd_select_team_member": "rule not added to grammar",
     "cmd_team_member_options": "rule not added to grammar",
     "cmd_yell": "rule not added to grammar",
 }
@@ -213,7 +214,7 @@ def render_table(m):
     ]
     for name, kwargs, keys in rows:
         notes = []
-        if name in NOT_ACTIVE:
+        if name in NOT_ACTIVE and not (is_swat(m) and name == "cmd_select_team_member"):
             notes.append(NOT_ACTIVE[name])
         assumption = assumption_note(m, name, kwargs)
         if assumption:

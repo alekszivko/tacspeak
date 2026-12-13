@@ -204,6 +204,11 @@ Entries are switches; the value shown is the state at the time of the photo.
 | Blue | Off None | (no key shown) |
 | Back | | Tab |
 
+## Key bindings
+
+Single officers alpha to delta are selected with Alt+1 to Alt+4. Reported
+as the mod's default key bindings; not photographed.
+
 ## Not recorded yet
 
 - Context Orders / Scan
