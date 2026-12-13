@@ -71,7 +71,8 @@ def key_tokens(module, action):
             prefix = "mouse:" if isinstance(leaf, FakeMouse) else ""
             name = spec.split(":", 1)[0]
             combo = re.fullmatch(r"(\w+):down/[\d.]+, (\w+):down/[\d.]+, \2:up/[\d.]+, \1:up/[\d.]+", spec)
-            if spec == f"{name}:down/{module.min_delay}, {name}:up":
+            if spec == f"{name}:down/{module.min_delay}, {name}:up" or re.fullmatch(
+                    re.escape(f"{name}:down/{module.min_delay}, {name}:up/") + r"[\d.]+", spec):
                 tokens.append(prefix + name)
             elif combo:
                 tokens.append(prefix + combo.group(1) + "+" + combo.group(2))

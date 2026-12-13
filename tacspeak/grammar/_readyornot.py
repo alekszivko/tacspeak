@@ -71,6 +71,8 @@ min_delay = 3.3  # 100/(30 fps) = 3.3 (/100 seconds between frames)
 # wait after a "<modifier>+<key>" binding (e.g. selecting an officer) before the next key,
 # so the game has switched before the command menu opens
 modifier_key_delay = 20
+# wait after opening the command menu for one officer (SWAT Unleashed builds it a moment later)
+officer_menu_delay = 20
 
 # map of action to in-game key bindings
 # https://dragonfly.readthedocs.io/en/latest/actions.html#key-names
@@ -129,6 +131,12 @@ else:
     map_ingame_key_bindings = {k: Mouse(f'{v.replace("mouse_", "")}:down/{min_delay}, {v.replace("mouse_", "")}:up') if "mouse_" in v
                                else Key(key_spec(v))
                                for k, v in ingame_key_bindings.items()}
+
+if DEBUG_NOCMD_PRINT_ONLY:
+    officer_menu_action = map_ingame_key_bindings["cmd_menu"]
+else:
+    _menu_button = ingame_key_bindings["cmd_menu"].replace("mouse_", "")
+    officer_menu_action = Mouse(f'{_menu_button}:down/{min_delay}, {_menu_button}:up/{officer_menu_delay}')
 
 # print key bindings
 print("-- Ready or Not keybindings --")
@@ -1234,7 +1242,7 @@ def swat_unleashed_team_member_options(team_member, option, additional_option):
     if keys is None:
         return action_not_mapped(f"{team_member} {option} {additional_option}".strip())
     actions = map_ingame_key_bindings[team_member]
-    actions += map_ingame_key_bindings["cmd_menu"]
+    actions += officer_menu_action
     for key in keys:
         actions += map_ingame_key_bindings[f"cmd_{key}"]
     return actions
