@@ -216,20 +216,31 @@ no keys in this layout, because its menu position is not recorded yet.
 | `cmd_select_team_member` | team_member='bravo' | alt+2 |  |
 | `cmd_select_team_member` | team_member='charlie' | alt+3 |  |
 | `cmd_select_team_member` | team_member='delta' | alt+4 |  |
-| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='here' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='here then back' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='here' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='my position' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='door' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='target' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='unfocus' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='unfocus', additional_option='' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='alpha' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='bravo' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='charlie' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='delta' | NOT MAPPED | rule not added to grammar |
-| `cmd_team_member_options` | team_member='alpha', option='search', additional_option='' | NOT MAPPED | rule not added to grammar |
+| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='' | alt+1 mouse:middle 1 |  |
+| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='here' | alt+1 mouse:middle 1 1 |  |
+| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='here then back' | alt+1 mouse:middle 1 3 |  |
+| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='fall in' | alt+1 mouse:middle 1 2 | same keys as option='fall in', additional_option='' |
+| `cmd_team_member_options` | team_member='alpha', option='move', additional_option='my position' | alt+1 mouse:middle 1 4 |  |
+| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='' | NOT MAPPED |  |
+| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='here' | NOT MAPPED |  |
+| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='my position' | NOT MAPPED |  |
+| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='door' | NOT MAPPED |  |
+| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='target' | NOT MAPPED |  |
+| `cmd_team_member_options` | team_member='alpha', option='focus', additional_option='unfocus' | NOT MAPPED |  |
+| `cmd_team_member_options` | team_member='alpha', option='unfocus', additional_option='' | NOT MAPPED |  |
+| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='' | alt+1 mouse:middle 2 |  |
+| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='alpha' | alt+1 mouse:middle 2 1 |  |
+| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='bravo' | alt+1 mouse:middle 2 2 |  |
+| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='charlie' | alt+1 mouse:middle 2 3 |  |
+| `cmd_team_member_options` | team_member='alpha', option='swap', additional_option='delta' | alt+1 mouse:middle 2 4 |  |
+| `cmd_team_member_options` | team_member='alpha', option='search', additional_option='' | alt+1 mouse:middle 4 |  |
+| `cmd_team_member_options` | team_member='alpha', option='temporary cover', additional_option='' | NOT MAPPED |  |
+| `cmd_team_member_options` | team_member='alpha', option='temporary cover', additional_option='here' | alt+1 mouse:middle 3 3 1 |  |
+| `cmd_team_member_options` | team_member='alpha', option='temporary cover', additional_option='my position' | alt+1 mouse:middle 3 3 2 |  |
+| `cmd_team_member_options` | team_member='alpha', option='temporary cover', additional_option='door' | alt+1 mouse:middle 3 3 3 |  |
+| `cmd_team_member_options` | team_member='alpha', option='temporary cover', additional_option='target' | NOT MAPPED |  |
+| `cmd_team_member_options` | team_member='alpha', option='temporary cover', additional_option='unfocus' | NOT MAPPED |  |
+| `cmd_team_member_options` | team_member='alpha', option='persistent cover', additional_option='' | NOT MAPPED |  |
+| `cmd_team_member_options` | team_member='alpha', option='release cover', additional_option='' | alt+1 mouse:middle 3 1 |  |
+| `cmd_team_member_options` | team_member='alpha', option='fall in', additional_option='' | alt+1 mouse:middle 1 2 | same keys as option='move', additional_option='fall in' |
 | `cmd_yell` |  | f | rule not added to grammar |

@@ -104,6 +104,7 @@ def build_cases(m):
         "move": unique(m.map_team_member_move.values()),
         "focus": unique(m.map_team_member_focus.values()),
         "swap": unique(m.map_team_members.values()),
+        "temporary cover": unique(m.map_team_member_focus.values()),
     }
     base = {"color": "current", "hold": "go"}
 
@@ -214,7 +215,7 @@ def render_table(m):
     ]
     for name, kwargs, keys in rows:
         notes = []
-        if name in NOT_ACTIVE and not (is_swat(m) and name == "cmd_select_team_member"):
+        if name in NOT_ACTIVE and not (is_swat(m) and name in ("cmd_select_team_member", "cmd_team_member_options")):
             notes.append(NOT_ACTIVE[name])
         assumption = assumption_note(m, name, kwargs)
         if assumption:

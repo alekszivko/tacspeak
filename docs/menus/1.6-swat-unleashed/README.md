@@ -204,6 +204,56 @@ Entries are switches; the value shown is the state at the time of the photo.
 | Blue | Off None | (no key shown) |
 | Back | | Tab |
 
+## Single officer
+
+Top level with one officer selected (title shows the officer's name).
+
+| Entry | Key |
+|---|---|
+| Move… ▸ | 1 |
+| Swap With… ▸ | 2 |
+| Cover ▸ | 3 |
+| Search Area | 4 |
+
+## Single officer / Move
+
+| Entry | Key |
+|---|---|
+| Here | 1 |
+| Fall In | 2 |
+| Here Then Back | 3 |
+| My Position | 4 |
+| Back | Tab |
+
+## Single officer / Swap With
+
+| Entry | Key |
+|---|---|
+| Alpha | 1 |
+| Bravo | 2 |
+| Charlie | 3 |
+| Delta | 4 |
+| Back | Tab |
+
+## Single officer / Cover
+
+| Entry | Key |
+|---|---|
+| Release Cover | 1 |
+| (empty) | 2 |
+| Temporary Cover ▸ | 3 |
+| Persistent Cover ▸ | 4 |
+| Back | Tab |
+
+## Single officer / Cover / Temporary Cover
+
+| Entry | Key |
+|---|---|
+| Here | 1 |
+| My Position | 2 |
+| Door | 3 |
+| Back | Tab |
+
 ## Key bindings
 
 Single officers alpha to delta are selected with Alt+1 to Alt+4. Reported
@@ -217,4 +267,6 @@ as the mod's default key bindings; not photographed.
 - Context Orders on a trapped or locked door
 - Context Orders / Move (open door)
 - Exactly when Context Orders shows the Door / Other Door chooser
+- Single officer / Cover / Persistent Cover
+- Whether the team's Temporary and Persistent Cover also open a sub-menu
 - Stack Up / Right and / Auto; Breach / Shotgun, C2, Ram, Leader

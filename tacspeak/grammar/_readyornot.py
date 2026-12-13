@@ -288,6 +288,17 @@ map_team_member_focus = {
     "[on] (em | them | him | her | [the] target)": "target",
     "(un focus | release)": "unfocus",
 }
+if MENU_LAYOUT == "swat_unleashed":
+    map_team_member_options.update({
+        "temporary cover": "temporary cover", # takes a focus option: here, my position, door
+        "persistent cover": "persistent cover",
+        "release cover": "release cover",
+        "fall in": "fall in",
+    })
+    map_team_member_move.update({
+        "fall in": "fall in",
+        "to (my position | me)": "my position",
+    })
 
 def invert_squash_map(my_map):
     """
@@ -1150,7 +1161,7 @@ def cmd_team_member_options(team_member, option, additional_option):
     Press & release command keys for interacting with individual team member (on execution) 
     """
     if MENU_LAYOUT == "swat_unleashed":
-        return action_not_mapped("team member options")
+        return swat_unleashed_team_member_options(team_member, option, additional_option)
     actions = map_ingame_key_bindings[team_member]
     actions += map_ingame_key_bindings["cmd_menu"]
     match option:
@@ -1190,6 +1201,37 @@ def cmd_team_member_options(team_member, option, additional_option):
                     actions += map_ingame_key_bindings["cmd_4"]
         case "search":
             actions += map_ingame_key_bindings["cmd_4"]
+    return actions
+
+def swat_unleashed_team_member_options(team_member, option, additional_option):
+    """
+    Press & release command keys for one officer, SWAT Unleashed menu layout
+    - menu: Move... 1, Swap With... 2, Cover 3, Search Area 4
+    """
+    keys = {
+        ("move", ""): [1],
+        ("move", "here"): [1, 1],
+        ("move", "fall in"): [1, 2],
+        ("move", "here then back"): [1, 3],
+        ("move", "my position"): [1, 4],
+        ("fall in", ""): [1, 2],
+        ("swap", ""): [2],
+        ("swap", "alpha"): [2, 1],
+        ("swap", "bravo"): [2, 2],
+        ("swap", "charlie"): [2, 3],
+        ("swap", "delta"): [2, 4],
+        ("release cover", ""): [3, 1],
+        ("temporary cover", "here"): [3, 3, 1],
+        ("temporary cover", "my position"): [3, 3, 2],
+        ("temporary cover", "door"): [3, 3, 3],
+        ("search", ""): [4],
+    }.get((option, additional_option))
+    if keys is None:
+        return action_not_mapped(f"{team_member} {option} {additional_option}".strip())
+    actions = map_ingame_key_bindings[team_member]
+    actions += map_ingame_key_bindings["cmd_menu"]
+    for key in keys:
+        actions += map_ingame_key_bindings[f"cmd_{key}"]
     return actions
 
 class TeamMemberOptions(CompoundRule):
@@ -1304,6 +1346,8 @@ grammar.add_rule(NpcPlayerInteract())
 grammar.add_rule(NpcTeamRestrain())
 grammar.add_rule(NpcTeamDeploy())
 # grammar.add_rule(TeamMemberOptions()) # needs key bindings for alpha-delta in-game
+if MENU_LAYOUT == "swat_unleashed":
+    grammar.add_rule(TeamMemberOptions())
 # grammar.add_rule(SelectTeamMember()) # needs key bindings for alpha-delta in-game
 if MENU_LAYOUT == "swat_unleashed":
     grammar.add_rule(SelectTeamMember())
