@@ -71,8 +71,9 @@ min_delay = 3.3  # 100/(30 fps) = 3.3 (/100 seconds between frames)
 # wait after a "<modifier>+<key>" binding (e.g. selecting an officer) before the next key,
 # so the game has switched before the command menu opens
 modifier_key_delay = 20
-# wait between menu keys for one officer: SWAT Unleashed builds each sub-menu a moment later
-officer_key_delay = 15
+# wait after a key that opens a menu added by SWAT Unleashed (officer menus, stance, clearing
+# style): the mod builds it a moment later, and a key sent earlier is lost
+submenu_delay = 15
 
 # map of action to in-game key bindings
 # https://dragonfly.readthedocs.io/en/latest/actions.html#key-names
@@ -332,6 +333,16 @@ def print_not_mapped(command):
 
 def door_choice_note(door_choice):
     return f" ({door_choice} door)" if door_choice != "none" else ""
+
+def submenu_key(n):
+    """
+    Key for menu entry n that is followed by a menu added by SWAT Unleashed: waits submenu_delay
+    after the key, so the next key reaches that menu. Same as cmd_n in the default layout.
+    """
+    if MENU_LAYOUT != "swat_unleashed" or DEBUG_NOCMD_PRINT_ONLY:
+        return map_ingame_key_bindings[f"cmd_{n}"]
+    k = ingame_key_bindings[f"cmd_{n}"]
+    return Key(f'{k}:down/{min_delay}, {k}:up/{submenu_delay}')
 
 def action_door_choice(door_choice):
     """
@@ -615,13 +626,13 @@ def cmd_stack_up(color, hold, side, stance="aggressive", door_choice="none"):
     # todo! in 1.0 some doors don't have all stack options available, update if/when Void update
     match side: 
         case "split":
-            actions += map_ingame_key_bindings["cmd_1"]
+            actions += submenu_key(1)
         case "left":
-            actions += map_ingame_key_bindings["cmd_2"]
+            actions += submenu_key(2)
         case "right":
-            actions += map_ingame_key_bindings["cmd_3"]
+            actions += submenu_key(3)
         case "auto":
-            actions += map_ingame_key_bindings["cmd_4"]
+            actions += submenu_key(4)
     if MENU_LAYOUT == "swat_unleashed":
         match stance:
             case "aggressive":
@@ -700,19 +711,19 @@ def cmd_breach_and_clear(color, hold, tool, grenade, style="dynamic", door_choic
                 actions += map_ingame_key_bindings["cmd_5"]
     match grenade:
         case "none":
-            actions += map_ingame_key_bindings["cmd_1"]
+            actions += submenu_key(1)
         case "flashbang":
-            actions += map_ingame_key_bindings["cmd_2"]
+            actions += submenu_key(2)
         case "stinger":
-            actions += map_ingame_key_bindings["cmd_3"]
+            actions += submenu_key(3)
         case "gas":
-            actions += map_ingame_key_bindings["cmd_4"]
+            actions += submenu_key(4)
         case "ninebang":
-            actions += map_ingame_key_bindings["cmd_5"]
+            actions += submenu_key(5)
         case "launcher":
-            actions += map_ingame_key_bindings["cmd_6"]
+            actions += submenu_key(6)
         case "leader":
-            actions += map_ingame_key_bindings["cmd_7"]
+            actions += submenu_key(7)
     if MENU_LAYOUT == "swat_unleashed":
         match style:
             case "dynamic":
@@ -1241,11 +1252,7 @@ def swat_unleashed_team_member_options(team_member, option, additional_option):
     # selecting the officer (Alt+1 to Alt+4) opens their menu, so no menu key here
     actions = map_ingame_key_bindings[team_member]
     for key in keys:
-        if DEBUG_NOCMD_PRINT_ONLY:
-            actions += map_ingame_key_bindings[f"cmd_{key}"]
-        else:
-            k = ingame_key_bindings[f"cmd_{key}"]
-            actions += Key(f'{k}:down/{min_delay}, {k}:up/{officer_key_delay}')
+        actions += submenu_key(key)
     return actions
 
 class TeamMemberOptions(CompoundRule):
